@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Wiseman Laboratory"
+description = "A modern, immersive research website for Wiseman Laboratory and Rwamwanja Rural Foundation, showcasing refugee-led science, circular economy research, community impact, and direct contact pathways."
+version = "1.0.0"
+id = "artifacts/wiseman-laboratory"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18930
+
+[services.development]
+run = "pnpm --filter @workspace/wiseman-laboratory run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/wiseman-laboratory", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/wiseman-laboratory/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18930"
+BASE_PATH = "/"

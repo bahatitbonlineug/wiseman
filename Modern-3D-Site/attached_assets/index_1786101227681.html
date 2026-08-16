@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wiseman Laboratory (Wey) — RRF</title>
+<style>
+:root {
+  --dark-green: #1a4d33;
+  --mid-green: #2d6e46;
+  --light-green: #c8e6d2;
+  --cream: #f5f1e8;
+  --dark-grey: #323232;
+  --white: #ffffff;
+  --accent: #d4a72c;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; color: var(--dark-grey); background: var(--cream); line-height: 1.7; }
+img { max-width: 100%; display: block; }
+
+/* NAV */
+nav { background: var(--dark-green); padding: 18px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+nav .logo { color: var(--white); font-size: 1.3rem; font-weight: 700; letter-spacing: 1px; }
+nav .logo span { color: var(--accent); }
+nav ul { display: flex; list-style: none; gap: 28px; }
+nav ul li a { color: var(--white); text-decoration: none; font-size: 0.9rem; opacity: 0.85; transition: opacity 0.2s; }
+nav ul li a:hover { opacity: 1; }
+
+/* HERO */
+.hero { position: relative; height: 75vh; min-height: 500px; overflow: hidden; }
+.hero-bg { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; opacity: 0.55; }
+.hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(26,77,51,0.85), rgba(45,110,70,0.6)); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px; }
+.hero-overlay h1 { color: var(--white); font-size: 3rem; font-weight: 800; margin-bottom: 16px; letter-spacing: 2px; }
+.hero-overlay h1 span { color: var(--accent); }
+.hero-overlay p { color: var(--white); font-size: 1.15rem; max-width: 700px; margin-bottom: 32px; opacity: 0.9; }
+.hero-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+.hero-btns a { padding: 14px 32px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: transform 0.2s; }
+.hero-btns a:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--accent); color: var(--dark-green); }
+.btn-outline { border: 2px solid var(--white); color: var(--white); }
+
+/* SECTIONS */
+section { padding: 80px 40px; max-width: 1200px; margin: 0 auto; }
+.section-tag { color: var(--mid-green); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; }
+.section-title { font-size: 2rem; font-weight: 800; color: var(--dark-green); margin-bottom: 24px; }
+.section-text { font-size: 1.05rem; color: var(--dark-grey); margin-bottom: 16px; }
+
+/* MVO GRID */
+.mvo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+.mvo-card { background: var(--white); padding: 32px; border-radius: 12px; border-top: 4px solid var(--mid-green); box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.mvo-card h3 { color: var(--dark-green); font-size: 1.1rem; margin-bottom: 12px; font-weight: 700; }
+.mvo-card p { font-size: 0.95rem; }
+.mvo-card .icon { font-size: 2rem; margin-bottom: 16px; }
+
+.objectives { background: var(--white); padding: 40px; border-radius: 12px; margin-top: 40px; }
+.objectives ol { padding-left: 20px; }
+.objectives ol li { margin-bottom: 10px; font-size: 0.95rem; }
+
+/* RESEARCH CARDS */
+.research-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 40px; }
+.research-card { background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.research-card img { width: 100%; height: 220px; object-fit: cover; }
+.research-card-body { padding: 28px; }
+.research-card-body h3 { color: var(--dark-green); font-size: 1.2rem; margin-bottom: 12px; }
+.research-card-body p { font-size: 0.95rem; }
+.research-card-body .tag { display: inline-block; background: var(--light-green); color: var(--dark-green); padding: 4px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-bottom: 12px; }
+
+/* SPECIES GRID */
+.species-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px; }
+.species-card { background: var(--white); padding: 24px; border-radius: 10px; border-left: 4px solid var(--mid-green); box-shadow: 0 1px 8px rgba(0,0,0,0.05); }
+.species-card h4 { color: var(--dark-green); font-size: 1rem; margin-bottom: 8px; }
+.species-card .latin { font-style: italic; color: var(--mid-green); font-size: 0.85rem; margin-bottom: 10px; }
+.species-card p { font-size: 0.88rem; }
+
+/* LC METHODS */
+.method-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px; }
+.method-card { background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.method-card img { width: 100%; height: 200px; object-fit: cover; }
+.method-card-body { padding: 24px; }
+.method-card-body .tag { display: inline-block; background: var(--accent); color: var(--dark-green); padding: 4px 14px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+.method-card-body h3 { color: var(--dark-green); font-size: 1.1rem; margin-bottom: 10px; }
+.method-card-body p { font-size: 0.88rem; margin-bottom: 8px; }
+.method-card-body .stat { font-size: 0.8rem; color: var(--mid-green); font-weight: 600; }
+
+/* BSF LIFECYCLE */
+.lifecycle { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; justify-content: center; }
+.lifecycle-stage { flex: 1; min-width: 140px; max-width: 160px; background: var(--white); padding: 20px; border-radius: 10px; text-align: center; border-bottom: 4px solid var(--mid-green); }
+.lifecycle-stage .num { background: var(--mid-green); color: var(--white); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-weight: 700; }
+.lifecycle-stage h4 { color: var(--dark-green); font-size: 0.9rem; margin-bottom: 8px; }
+.lifecycle-stage p { font-size: 0.8rem; }
+
+/* CIRCULAR ECONOMY */
+.circular { background: var(--white); padding: 48px; border-radius: 12px; margin-top: 32px; }
+.circular-chain { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
+.circular-step { display: flex; align-items: center; gap: 16px; padding: 16px; background: var(--light-green); border-radius: 8px; }
+.circular-step .step-num { background: var(--mid-green); color: var(--white); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+.circular-step p { font-size: 0.95rem; color: var(--dark-green); }
+
+/* LAB SECTION */
+.lab-hero { width: 100%; height: 350px; object-fit: cover; border-radius: 12px; margin-bottom: 32px; }
+.lab-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 32px; }
+.lab-card { background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.lab-card img { width: 100%; height: 220px; object-fit: cover; }
+.lab-card-body { padding: 24px; }
+.lab-card-body h3 { color: var(--dark-green); font-size: 1.1rem; margin-bottom: 10px; }
+.lab-card-body p { font-size: 0.9rem; }
+.lab-card-body .caption { font-size: 0.82rem; color: var(--mid-green); font-style: italic; margin-top: 8px; }
+
+.equipment-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 24px; }
+.equip-item { background: var(--white); padding: 14px; border-radius: 8px; text-align: center; border: 1px solid var(--light-green); }
+.equip-item .equip-icon { font-size: 1.5rem; margin-bottom: 8px; }
+.equip-item .equip-name { font-size: 0.8rem; font-weight: 600; color: var(--dark-green); }
+.equip-item .equip-desc { font-size: 0.72rem; color: var(--dark-grey); margin-top: 4px; }
+
+/* OPEN SOURCE */
+.opensource { background: var(--dark-green); padding: 60px 40px; border-radius: 12px; text-align: center; margin-top: 40px; }
+.opensource h2 { color: var(--white); font-size: 1.8rem; margin-bottom: 16px; }
+.opensource p { color: var(--white); opacity: 0.85; max-width: 600px; margin: 0 auto 24px; font-size: 1rem; }
+.opensource-badges { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.opensource-badge { background: rgba(255,255,255,0.15); color: var(--white); padding: 10px 24px; border-radius: 30px; font-size: 0.85rem; }
+
+/* CONTACT */
+.contact { background: var(--cream); padding: 60px 40px; text-align: center; }
+.contact h2 { color: var(--dark-green); font-size: 1.8rem; margin-bottom: 16px; }
+.contact p { color: var(--dark-grey); font-size: 1rem; margin-bottom: 8px; }
+.contact .tagline { color: var(--mid-green); font-weight: 600; margin-top: 20px; font-size: 1.1rem; }
+
+/* FOOTER */
+footer { background: var(--dark-green); padding: 32px 40px; text-align: center; }
+footer p { color: var(--white); opacity: 0.7; font-size: 0.85rem; }
+footer .footer-tag { color: var(--accent); margin-top: 8px; font-weight: 600; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  nav ul { display: none; }
+  .hero-overlay h1 { font-size: 2rem; }
+  .mvo-grid { grid-template-columns: 1fr; }
+  .research-grid { grid-template-columns: 1fr; }
+  .method-grid { grid-template-columns: 1fr; }
+  .species-grid { grid-template-columns: 1fr; }
+  .equipment-grid { grid-template-columns: repeat(2, 1fr); }
+  .lifecycle-stage { min-width: 100px; }
+  section { padding: 50px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">WISEMAN <span>LAB</span></div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#mushroom">Mushroom</a></li>
+    <li><a href="#bsf">BSF</a></li>
+    <li><a href="#circular">Circular Economy</a></li>
+    <li><a href="#food-processing">Food Processing</a></li>
+    <li><a href="#lab">Our Lab</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <img class="hero-bg" src="https://base44.app/api/apps/6a6622ccc60b84318b61753d/files/mp/public/6a6622ccc60b84318b61753d/565f0d91d_wiseman_lab_researcher.jpg" alt="Wiseman Lab - Researcher preparing liquid culture">
+  <div class="hero-overlay">
+    <h1>Science in Service <span>of Community</span></h1>
+    <p>The research and innovation arm of the Rwamwanja Rural Foundation — advancing refugee-led science in mycology, entomology, and circular economy systems from Rwamwanja Refugee Settlement, Uganda.</p>
+    <div class="hero-btns">
+      <a href="#mushroom" class="btn-primary">Explore Our Research</a>
+      <a href="#lab" class="btn-outline">Our Lab</a>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-tag">Who We Are</div>
+  <div class="section-title">Wiseman Laboratory (Wey)</div>
+  <p class="section-text">Wiseman Laboratory is where displaced people become scientists. Based inside Rwamwanja Refugee Settlement in Kamwenge District, Uganda, we conduct applied research in mushroom cultivation, Black Soldier Fly breeding, and circular economy systems. We turn displacement into discovery — building open-source, low-cost solutions that work where infrastructure doesn't.</p>
+  <p class="section-text">We are part of the Rwamwanja Rural Foundation (RRF), a refugee-led nonprofit serving 12,000+ beneficiaries across 7 refugee settlements for over 11 years. RRF is a 2023 Lush Spring Prize and 2024 Webby Award recipient.</p>
+
+  <div class="mvo-grid">
+    <div class="mvo-card">
+      <div class="icon">🎯</div>
+      <h3>Mission</h3>
+      <p>To advance refugee-led scientific research in mycology, entomology, and circular economy systems — transforming displacement into discovery through open-source, low-cost solutions that empower communities to convert waste into food, income, and environmental restoration.</p>
+    </div>
+    <div class="mvo-card">
+      <div class="icon">👁️</div>
+      <h3>Vision</h3>
+      <p>A world where refugee and host communities are recognized as producers of scientific knowledge, not just recipients of aid — where displaced people lead research that solves their own challenges and creates replicable models globally.</p>
+    </div>
+    <div class="mvo-card">
+      <div class="icon">📋</div>
+      <h3>Objectives</h3>
+      <p>11 research-focused objectives spanning mushroom cultivation optimization, BSF breeding science, liquid culture formulations, substrate research, open-source knowledge, and university partnerships.</p>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h3 style="color: var(--dark-green); margin-bottom: 20px;">Our 11 Research Objectives</h3>
+    <ol>
+      <li>Research and optimize mushroom cultivation techniques (liquid culture, grain-to-grain transfer, species selection) for tropical African refugee contexts</li>
+      <li>Advance BSF breeding science through lifecycle optimization, substrate research, and genetic selection for maximum protein yield</li>
+      <li>Study and document performance of 8+ mushroom species under tropical African conditions</li>
+      <li>Develop optimized liquid culture nutrient formulations suited to locally available materials</li>
+      <li>Research BSF larval substrate formulations for maximum protein content and fastest bioconversion rates</li>
+      <li>Investigate BSF frass as a mushroom substrate supplement and soil amendment</li>
+      <li>Study the integration of mushroom and BSF systems in a closed-loop circular economy</li>
+      <li>Develop and publish open-source cultivation protocols and training curricula for refugee-led mycology and entomology</li>
+      <li>Build a specimen bank and culture library of adapted mushroom strains and BSF breeding lines</li>
+      <li>Generate peer-reviewed research data on species performance, substrate efficiency, and breeding optimization in displacement contexts</li>
+      <li>Partner with universities and research institutions to position Wiseman Lab as a hub for refugee-led bioeconomy innovation</li>
+    </ol>
+  </div>
+</section>
+
+<!-- MUSHROOM RESEARCH -->
+<section id="mushroom">
+  <div class="section-tag">Research Area 1</div>
+  <div class="section-title">Mushroom Research</div>
+  <p class="section-text">Wiseman Laboratory conducts applied mycology research focused on mushroom species cultivation, spawn multiplication, and substrate optimization for tropical African contexts. Our work bridges traditional knowledge with modern lab techniques to make mushroom farming accessible, scalable, and profitable for refugee and host communities.</p>
+
+  <h3 style="color: var(--dark-green); margin-top: 40px; margin-bottom: 8px;">Spawn Production Methods</h3>
+  <p style="font-size: 0.95rem; margin-bottom: 24px;">Wiseman Lab uses three complementary propagation techniques to produce spawn at scale — from initial culture isolation to exponential expansion.</p>
+
+  <div class="method-grid">
+    <div class="method-card">
+      <img src="https://base44.app/api/apps/6a6622ccc60b84318b61753d/files/mp/public/6a6622ccc60b84318b61753d/565f0d91d_wiseman_lab_researcher.jpg" alt="Researcher preparing liquid culture">
+      <div class="method-card-body">
+        <span class="tag">Method 1</span>
+        <h3>Liquid Culture (LC)</h3>
+        <p>Nutrient-rich solution with live, isolated mycelium. 50% faster colonization than spore-based methods.</p>
+        <p>Three tested recipes: honey, light malt extract, and corn syrup — all using locally available materials.</p>
+        <p class="stat">10ml LC → 10+ grain bags</p>
+      </div>
+    </div>
+    <div class="method-card">
+      <img src="https://media.base44.com/images/public/whatsapp/6a6622ccc60b84318b61753d/your_agent/6a6622ccc60b84318b61753e/c44043a55_whatsapp_image_1026294556948544.jpg" alt="LC-to-LC Transfer">
+      <div class="method-card-body">
+        <span class="tag">Method 2</span>
+        <h3>LC-to-LC Transfer</h3>
+        <p>Colonized liquid culture inoculates fresh nutrient solution — no spores or tissue needed after first generation.</p>
+        <p>Fastest and most cost-effective expansion method. Preserves exact genetics (clone).</p>
+        <p class="stat">1 jar → 10 → 100 → 1,000 in 3 generations</p>
+      </div>
+    </div>
+    <div class="method-card">
+      <img src="https://media.base44.com/images/public/whatsapp/6a6622ccc60b84318b61753d/your_agent/6a6622ccc60b84318b61753e/c44043a55_whatsapp_image_1026294556948544.jpg" alt="Grain-to-Grain Transfer">
+      <div class="method-card-body">
+        <span class="tag">Method 3</span>
+        <h3>Grain-to-Grain (G2G)</h3>
+        <p>Colonized grain spawn transferred to fresh sterilized grain for rapid multiplication.</p>
+        <p>Sorghum and millet as ideal grains for tropical Africa. Colonization in 7-10 days.</p>
+        <p class="stat">1 jar → 1,000 units in 3 generations (21-30 days)</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="color: var(--dark-green); margin-top: 48px; margin-bottom: 8px;">Mushroom Species We Study</h3>
+  <div class="species-grid">
+    <div class="species-card">
+      <h4>Oyster Mushrooms</h4>
+      <p class="latin">Pleurotus ostreatus, P. djamor, P. citrinopileatus</p>
+      <p>Most cultivated in Uganda. Protein-rich, adaptable to crop residues. Grey, pink, and golden varieties. Antimicrobial properties.</p>
+    </div>
+    <div class="species-card">
+      <h4>Paddy Straw</h4>
+      <p class="latin">Volvariella volvacea</p>
+      <p>Rapid growth in tropical heat (28-35C). 10-14 day cycle. Medicinal and nutritional properties.</p>
+    </div>
+    <div class="species-card">
+      <h4>Reishi</h4>
+      <p class="latin">Ganoderma lucidum</p>
+      <p>Medicinal. Triterpenes and beta-glucans. Immune modulation, anti-inflammatory. Tincture research.</p>
+    </div>
+    <div class="species-card">
+      <h4>Lion's Mane</h4>
+      <p class="latin">Hericium erinaceus</p>
+      <p>Stimulates nerve growth factor synthesis. Cognitive and nervous system health benefits.</p>
+    </div>
+    <div class="species-card">
+      <h4>Turkey Tail</h4>
+      <p class="latin">Trametes versicolor</p>
+      <p>PSK and PSP compounds. Immune system support. Studied alongside chemotherapy in cancer care.</p>
+    </div>
+    <div class="species-card">
+      <h4>Shiitake</h4>
+      <p class="latin">Lentinula edodes</p>
+      <p>Lentinan beta-glucan. Immune-enhancing. Higher market value. Log-based cultivation research.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BSF RESEARCH -->
+<section id="bsf">
+  <div class="section-tag">Research Area 2</div>
+  <div class="section-title">Black Soldier Fly Breeding Research</div>
+  <p class="section-text">Wiseman Laboratory conducts entomological research on Hermetia illucens (Black Soldier Fly) to optimize breeding, egg production, larval growth, and harvesting for waste-to-value conversion. Our BSF Innovation Centre processes 500+ kg of organic waste weekly, producing protein feed and organic fertilizer for refugee and host communities.</p>
+
+  <div class="research-grid">
+    <div class="research-card">
+      <img src="https://base44.app/api/apps/6a6622ccc60b84318b61753d/files/mp/public/6a6622ccc60b84318b61753d/7fc88246d_bsf_photo4.jpg" alt="BSF larvae">
+      <div class="research-card-body">
+        <span class="tag">Protein Feed</span>
+        <h3>BSF Protein Larvae</h3>
+        <p>35-42% protein content. Rich in lauric acid. Replaces expensive imported fish meal. Suitable for poultry, fish, and pet feed.</p>
+      </div>
+    </div>
+    <div class="research-card">
+      <img src="https://base44.app/api/apps/6a6622ccc60b84318b61753d/files/mp/public/6a6622ccc60b84318b61753d/e75ba290c_bsf_photo5.jpg" alt="Organic fertilizer">
+      <div class="research-card-body">
+        <span class="tag">Organic Fertilizer</span>
+        <h3>Frass (Organic Fertilizer)</h3>
+        <p>Rich in NPK. Contains chitin (natural pest deterrent). Improves soil structure. Higher nutrient density than traditional compost.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="color: var(--dark-green); margin-top: 48px; margin-bottom: 8px;">BSF Life Cycle — 6 Stages</h3>
+  <div class="lifecycle">
+    <div class="lifecycle-stage">
+      <div class="num">1</div>
+      <h4>Egg</h4>
+      <p>Up to 500 eggs per female. Hatch in 3-4 days at 27-32C.</p>
+    </div>
+    <div class="lifecycle-stage">
+      <div class="num">2</div>
+      <h4>Neonate</h4>
+      <p>Less than 1mm. Highly vulnerable. Feed immediately. 1-2 days.</p>
+    </div>
+    <div class="lifecycle-stage">
+      <div class="num">3</div>
+      <h4>Larva</h4>
+      <p>Main growth phase. 7-15 days. Voracious waste consumption.</p>
+    </div>
+    <div class="lifecycle-stage">
+      <div class="num">4</div>
+      <h4>Pre-Pupa</h4>
+      <p>Darkens, stops feeding. Self-harvests. Highest nutrition. 2-5 days.</p>
+    </div>
+    <div class="lifecycle-stage">
+      <div class="num">5</div>
+      <h4>Pupa</h4>
+      <p>Metamorphosis. Non-feeding. 7-14 days.</p>
+    </div>
+    <div class="lifecycle-stage">
+      <div class="num">6</div>
+      <h4>Adult</h4>
+      <p>Lives 5-8 days. Doesn't eat. Focus: reproduction only.</p>
+    </div>
+  </div>
+
+  <h3 style="color: var(--dark-green); margin-top: 48px; margin-bottom: 16px;">Breeding Optimization Research</h3>
+  <div class="species-grid">
+    <div class="species-card">
+      <h4>Mating Success</h4>
+      <p>Light quality, adult density, and controlled mating programs for trait selection (growth rate, protein content).</p>
+    </div>
+    < <div class="species-card">
+      <h4>Egg Production</h4>
+      <p>Optimal temperature 27-32C, humidity 50-70%. Wooden egg traps with corrugated surfaces.</p>
+    </div>
+    <div class="species-card">
+      <h4>Genomic Research</h4>
+      <p>BSF genome mapped. Identifying genetic markers for high-protein, fast-growing strains. Selective breeding.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CIRCULAR ECONOMY -->
+<section id="circular">
+  <div class="section-tag">Integration</div>
+  <div class="section-title">Integrated Circular Economy Model</div>
+  <p class="section-text">Wiseman Laboratory connects mushroom cultivation and BSF bioconversion into a single closed-loop circular economy — waste becomes food, food becomes waste, and the cycle continues.</p>
+
+  <div class="circular">
+    <div class="circular-chain">
+      <div class="circular-step"><div class="step-num">1</div><p>Organic waste collected from households, markets, and institutions</p></div>
+      <div class="circular-step"><div class="step-num">2</div><p>BSF larvae consume waste, producing protein feed + frass fertilizer</p></div>
+      <div class="circular-step"><div class="step-num">3</div><p>Frass fertilizer applied to mushroom substrate (nitrogen boost)</p></div>
+      <div class="circular-step"><div class="step-num">4</div><p>Mushroom spent substrate feeds back to BSF larvae</p></div>
+      <div class="circular-step"><div class="step-num">5</div><p>BSF protein feed supports community poultry and fish farming</p></div>
+      <div class="circular-step"><div class="step-num">6</div><p>Mushroom harvest provides nutritious food for the community</p></div>
+      <div class="circular-step"><div class="step-num">7</div><p>All organic by-products return to the cycle</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LAB -->
+<section id="lab">
+  <div class="section-tag">Infrastructure</div>
+  <div class="section-title">Our Laboratory</div>
+  <p class="section-text">RRF operates a fully equipped Mushroom Spawn Production Laboratory at Base Camp II Village, Kamwenge District, Uganda — established to address the non-availability of quality spawn in Rwamwanja Refugee Settlement. The laboratory is fully operational and producing spawn for farmers across the settlement.</p>
+
+  <img class="lab-hero" src="https://media.base44.com/images/public/whatsapp/6a6622ccc60b84318b61753d/your_agent/6a6622ccc60b84318b61753e/5ceba8eb0_whatsapp_image_1507478367844898.jpg" alt="Wiseman Lab — Full Room View">
+
+  <div class="lab-grid">
+    <div class="lab-card">
+      <img src="https://media.base44.com/images/public/whatsapp/6a6622ccc60b84318b61753d/your_agent/6a6622ccc60b84318b61753e/fe8100ce7_whatsapp_image_1410249301058159.jpg" alt="Magnetic Stirrer and Scale">
+      <div class="lab-card-body">
+        <h3>Magnetic Stirrer + Precision Scale</h3>
+        <p>Magnetic stirrer with hot plate for dissolving nutrient solutions. Digital scale for precise measurement of dextrose, agar, and culture media chemicals.</p>
+        <p class="caption">Voltage stabilizer protects lab equipment from Uganda's power fluctuations.</p>
+      </div>
+    </div>
+    <div class="lab-card">
+      <img src="https://media.base44.com/images/public/whatsapp/6a6622ccc60b84318b61753d/your_agent/6a6622ccc60b84318b61753e/c44043a55_whatsapp_image_1026294556948544.jpg" alt="Liquid Culture Bottles and Petri Dishes">
+      <div class="lab-card-body">
+        <h3>Liquid Culture + Petri Dishes</h3>
+        <p>Colonized liquid culture in repurposed glass jars. Stacked petri dishes for agar culture work and species isolation. Impulse sealer for spawn bag closure.</p>
+        <p class="caption">Resourceful low-cost adaptation — Uganda Waragi bottles reused as culture vessels.</p>
+      </div>
+    </div>
+    <div class="lab-card">
+      <img src="https://media.base44.com/images/public/whatsapp/6a6622ccc60b84318b61753d/your_agent/6a6622ccc60b84318b61753e/51c0e33de_whatsapp_image_1816206529344875.jpg" alt="Colonized Mycelium Culture">
+      <div class="lab-card-body">
+        <h3>Colonized Mycelium Culture</h3>
+        <p>Petri dish showing dense, healthy white mycelium colonization. Condensation droplets indicate active respiration. No contamination visible — clean master culture ready for LC-to-LC or G2G transfer.</p>
+        <p class="caption">Master culture — the starting point for all spawn expansion.</p>
+      </div>
+    </div>
+    <div class="lab-card">
+      <img src="https://media.base44.com/images/public/whatsapp/6a6622ccc60b84318b61753d/your_agent/6a6622ccc60b84318b61753e/f747abb4b_whatsapp_image_1026430043698014.jpg" alt="Grain Spawn Bags">
+      <div class="lab-card-body">
+        <h3>Grain Spawn Production</h3>
+        <p>Wheat and rice grain spawn bags with visible mycelium colonization. Sealed with impulse sealer. Non-absorbent cotton filter plugs allow gas exchange while blocking contaminants.</p>
+        <p class="caption">Ready for distribution to farmers across the settlement.</p>
+      </div>
+    </div>
+    <div class="lab-card">
+      <img src="https://base44.app/api/apps/6a6622ccc60b84318b61753d/files/mp/public/6a6622ccc60b84318b61753d/565f0d91d_wiseman_lab_researcher.jpg" alt="Researcher preparing liquid culture">
+      <div class="lab-card-body">
+        <h3>Liquid Culture Preparation</h3>
+        <p>Lab technician in full PPE preparing nutrient solution for liquid culture. Graduated cylinder for precise measurement, sterile handling protocols, and real-time documentation of every batch.</p>
+        <p class="caption">Full PPE, sterile technique, batch logging — research-grade protocol in a refugee settlement.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="color: var(--dark-green); margin-top: 40px; margin-bottom: 16px;">Key Equipment Inventory</h3>
+  <div class="equipment-grid">
+    <div class="equip-item"><div class="equip-icon">🔥</div><div class="equip-name">Autoclave</div><div class="equip-desc">Steam sterilization at 15 psi</div></div>
+    <div class="equip-item"><div class="equip-icon">💨</div><div class="equip-name">Laminar Flow Hood</div><div class="equip-desc">Sterile inoculation workspace</div></div>
+    <div class="equip-item"><div class="equip-icon">❄️</div><div class="equip-name">Deep Freeze Chamber</div><div class="equip-desc">Spawn storage at optimal temp</div></div>
+    <div class="equip-item"><div class="equip-icon">🌡️</div><div class="equip-name">BOD Incubator</div><div class="equip-desc">Controlled temperature incubation</div></div>
+    <div class="equip-item"><div class="equip-icon">🔬</div><div class="equip-name">pH Meter</div><div class="equip-desc">Substrate acidity control (6.5-7.0)</div></div>
+    <div class="equip-item"><div class="equip-icon">⚡</div><div class="equip-name">UV Lamp</div><div class="equip-desc">Air and surface sterilization</div></div>
+    <div class="equip-item"><div class="equip-icon">🧪</div><div class="equip-name">Agar Agar</div><div class="equip-desc">Culture plate solidifying agent</div></div>
+    <div class="equip-item"><div class="equip-icon">🌾</div><div class="equip-name">Grain (Wheat/Rice)</div><div class="equip-desc">Spawn carrier substrate</div></div>
+    <div class="equip-item"><div class="equip-icon">⚙️</div><div class="equip-name">Magnetic Stirrer</div><div class="equip-desc">Nutrient solution preparation</div></div>
+    <div class="equip-item"><div class="equip-icon">⚖️</div><div class="equip-name">Precision Scale</div><div class="equip-desc">Chemical and media measurement</div></div>
+    <div class="equip-item"><div class="equip-icon">🔌</div><div class="equip-name">Voltage Stabilizer</div><div class="equip-desc">Power fluctuation protection</div></div>
+    <div class="equip-item"><div class="equip-icon">📋</div><div class="equip-name">Petri Dishes</div><div class="equip-desc">Agar culture and isolation</div></div>
+  </div>
+
+  <h3 style="color: var(--dark-green); margin-top: 40px; margin-bottom: 16px;">Planned Expansion</h3>
+  <div class="species-grid">
+    <div class="species-card"><h4>BSF Breeding Chamber</h4><p>Controlled lighting for mating optimization and year-round egg production.</p></div>
+    <div class="species-card"><h4>Frass Analysis Station</h4><p>Fertilizer formulation testing for specific crop types and soil conditions.</p></div>
+    <div class="species-card"><h4>Culture Library</h4><p>Specimen bank of adapted mushroom strains and BSF breeding lines.</p></div>
+    <div class="species-card"><h4>Fruiting Chambers</h4><p>Climate-controlled environments for year-round mushroom production.</p></div>
+    <div class="species-card"><h4>IoT Monitoring</h4><p>Temperature and humidity sensors throughout lab and BSF Centre.</p></div>
+    <div class="species-card"><h4>Tissue Culture Lab</h4><p>Mushroom tissue culture and species preservation capabilities.</p></div>
+  </div>
+</section>
+
+
+
+<!-- FOOD PROCESSING RESEARCH -->
+<section id="food-processing">
+  <div class="section-tag">Research Area 3</div>
+  <div class="section-title">Food Processing & Preservation Research</div>
+  <p class="section-text">Wiseman Laboratory researches all possible ways of food processing, preservation, and value addition — because food security doesn't end at harvest. In a refugee settlement where post-harvest losses can destroy months of work in days, how you process, dry, and add value to food determines whether a community eats or loses everything.</p>
+
+  <p class="section-text">Our food processing research explores solar drying, electric dehydration, fermentation, smoking, and low-cost preservation technologies. We test every method against three criteria: nutritional retention, scalability in resource-constrained settings, and value addition potential — turning raw perishable harvest into shelf-stable, market-ready products.</p>
+
+  <div class="lab-grid" style="grid-template-columns: 1fr 1fr; margin-top: 32px;">
+    <div class="lab-card">
+      <img src="https://base44.app/api/apps/6a6622ccc60b84318b61753d/files/mp/public/6a6622ccc60b84318b61753d/c77f56fe3_wiseman_lab_solar_dryer1.jpg" alt="Solar dryer community demonstration" style="height: 260px;">
+      <div class="lab-card-body">
+        <h3>Solar Food Dryer — Field Testing</h3>
+        <p>Community demonstration of a solar box dryer with glass lid and reflective interior. Uses only solar energy — no electricity, no fuel. Dries mushrooms, vegetables, and BSF larvae while retaining up to 80% of nutritional value.</p>
+        <p class="caption">Community training: solar dryer demonstration at Rwamwanja Refugee Settlement.</p>
+      </div>
+    </div>
+    <div class="lab-card">
+      <img src="https://base44.app/api/apps/6a6622ccc60b84318b61753d/files/mp/public/6a6622ccc60b84318b61753d/038a93d0e_wiseman_lab_solar_dryer2.jpg" alt="iMaKe solar food dryer units" style="height: 260px;">
+      <div class="lab-card-body">
+        <h3>iMaKe Food Dryer — Technology Evaluation</h3>
+        <p>Dual-unit solar dryer system under evaluation for BSF larvae drying and mushroom preservation. Glass-lid design with reflective lining maximises heat capture. Critical for scaling BSF production to 1 ton/month — fresh larvae spoil within hours without drying.</p>
+        <p class="caption">Solar dryer technology evaluation — zero-energy food preservation for refugee contexts.</p>
+      </div>
+    </div>
+    <div class="lab-card">
+      <img src="https://base44.app/api/apps/6a6622ccc60b84318b61753d/files/mp/public/6a6622ccc60b84318b61753d/a32220974_wiseman_lab_electric_dehydrator.jpg" alt="Electric dehydrator loaded with mushroom products" style="height: 260px;">
+      <div class="lab-card-body">
+        <h3>Electric Solar Dryer — Value Addition</h3>
+        <p>Electric solar dryer used for value addition into mushroom products. Fresh oyster mushrooms have a shelf life of 3-5 days and sell at low prices. Dehydration transforms them into a shelf-stable premium product lasting 12+ months — increasing market value by 5-10x.</p>
+        <p class="caption">Value addition: fresh mushrooms (3-day shelf life, low price) → dried product (12-month shelf life, premium price).</p>
+      </div>
+    </div>
+    <div class="lab-card">
+      <img src="https://base44.app/api/apps/6a6622ccc60b84318b61753d/files/mp/public/6a6622ccc60b84318b61753d/6c85cf364_wiseman_lab_packaging.jpg" alt="Weighing and packaging value-added mushroom products for market" style="height: 260px;">
+      <div class="lab-card-body">
+        <h3>Value-Added Mushroom Products — Market Ready</h3>
+        <p>Dried mushroom products weighed on digital scale and packaged for market distribution. Value addition transforms a perishable 3-day product into a shelf-stable commodity — unlocking access to distant markets, restaurants, and export buyers that fresh mushrooms cannot reach.</p>
+        <p class="caption">From lab research to market-ready value-added product — the complete mushroom value chain.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="color: var(--dark-green); margin-top: 48px; margin-bottom: 16px;">Why Food Processing Research Matters</h3>
+  <div class="species-grid">
+    <div class="species-card">
+      <h4>Post-Harvest Loss Prevention</h4>
+      <p>In tropical climates, fresh produce spoils within 2-5 days. Without processing, up to 40% of harvested food is lost. Drying extends shelf life from days to months.</p>
+    </div>
+    <div class="species-card">
+      <h4>Nutritional Retention</h4>
+      <p>Sun-drying preserves more vitamins than open-air drying. Controlled solar drying retains up to 80% of nutrients vs 50% for traditional open-sun methods.</p>
+    </div>
+    <div class="species-card">
+      <h4>Value Addition & Income</h4>
+      <p>Dried and processed products have 5-10x higher market value per kg than fresh. Value addition transforms perishable mushrooms into shelf-stable products reaching distant markets, restaurants, and export buyers — multiplying farmer income.</p>
+    </div>
+    <div class="species-card">
+      <h4>Energy Independence</h4>
+      <p>Solar drying requires zero electricity or fuel. In settlements with unreliable power, this is the only viable preservation method at scale.</p>
+    </div>
+    <div class="species-card">
+      <h4>BSF Scale-Up Enabler</h4>
+      <p>Fresh BSF larvae spoil within 6 hours. Drying is mandatory for storage, transport, and market sale. Without solar dryers, 1-ton/month production is impossible.</p>
+    </div>
+    <div class="species-card">
+      <h4>Circular Economy Linkage</h4>
+      <p>Dried mushroom substrate feeds BSF larvae. Dried larvae become protein feed. Dried vegetables feed families. Every drying step extends the circular economy loop.</p>
+    </div>
+  </div>
+
+  <div class="objectives" style="margin-top: 32px;">
+    <h3 style="color: var(--dark-green); margin-bottom: 20px;">Processing Methods We Research</h3>
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+      <div style="padding: 12px; background: var(--light-green); border-radius: 8px;"><strong>☀️ Solar Drying</strong><br>Box dryers, cabinet dryers, and hybrid solar-mechanical systems for mushrooms, larvae, and vegetables</div>
+      <div style="padding: 12px; background: var(--light-green); border-radius: 8px;"><strong>🔥 Smoking</strong><br>Traditional and improved smoking techniques for fish and protein preservation</div>
+      <div style="padding: 12px; background: var(--light-green); border-radius: 8px;"><strong>🫙 Fermentation</strong><br>Lactic acid fermentation for vegetable preservation and probiotic food development</div>
+      <div style="padding: 12px; background: var(--light-green); border-radius: 8px;"><strong>📦 Storage Optimization</strong><br>Low-cost storage solutions: vacuum sealing, desiccant systems, and hermetic containers</div>
+    </div>
+  </div>
+
+  <div style="background: var(--dark-green); padding: 32px; border-radius: 12px; margin-top: 32px; text-align: center;">
+    <h3 style="color: var(--white); font-size: 1.15rem; margin-bottom: 12px;">"We don't just grow food — we research every possible way to process, preserve, and add value to it."</h3>
+    <p style="color: var(--accent); font-weight: 600; font-size: 0.9rem;">Wiseman Laboratory — Food Processing Research</p>
+  </div>
+</section>
+
+<!-- INTERNSHIP & ACADEMIC TRAINING -->
+<section id="internship">
+  <div class="section-tag">Academic Partnership</div>
+  <div class="section-title">Internship & Academic Training</div>
+  <p class="section-text">Wiseman Laboratory serves as a hands-on training site for university students, researchers, and vocational trainees — bridging the gap between classroom theory and field-level scientific practice in a real refugee settlement context. Our internship programme gives students direct experience in mycology, entomology, and circular economy systems that no textbook can teach.</p>
+
+  <div class="lab-grid" style="grid-template-columns: 1fr 1fr;">
+    <div class="lab-card">
+      <img src="https://base44.app/api/apps/6a6622ccc60b84318b61753d/files/mp/public/6a6622ccc60b84318b61753d/431023478_wiseman_lab_internship.jpg" alt="Internship student learning spawn production at Wiseman Lab" style="height: 280px;">
+      <div class="lab-card-body">
+        <h3>Spawn Production Training</h3>
+        <p>Internship student being taken through the full spawn production pipeline — from liquid culture preparation and petri dish inoculation to grain-to-grain transfer and quality control screening. Hands-on, supervised, documented.</p>
+        <p class="caption">University intern learning sterile transfer technique under lab supervision at Wiseman Lab.</p>
+      </div>
+    </div>
+    <div style="padding: 20px 0;">
+      <h3 style="color: var(--dark-green); margin-bottom: 16px;">Why This Matters for Academic Purposes</h3>
+      <p style="font-size: 0.95rem; margin-bottom: 14px;"><strong>1. Field-Based Research Experience</strong><br>Students work in a real operating laboratory inside a refugee settlement — not a simulated campus lab. They encounter real contamination challenges, power stability issues, substrate variability, and tropical climate constraints that shape research design in ways textbooks cannot capture.</p>
+      <p style="font-size: 0.95rem; margin-bottom: 14px;"><strong>2. Applied Mycology & Entomology</strong><br>Interns gain practical skills in liquid culture preparation, LC-to-LC transfer, grain-to-grain expansion, BSF breeding cycle management, and substrate formulation — skills directly applicable to food security, waste management, and sustainable agriculture careers.</p>
+      <p style="font-size: 0.95rem; margin-bottom: 14px;"><strong>3. Open-Source Knowledge Production</strong><br>Students contribute to open-source cultivation protocols and training curricula that benefit refugee and host communities. Their research outputs have real social impact — not just academic citations.</p>
+      <p style="font-size: 0.95rem; margin-bottom: 14px;"><strong>4. Interdisciplinary Learning</strong><br>The lab integrates mycology, entomology, agriculture, environmental science, and circular economy design. Students from biology, environmental science, agriculture, and engineering departments all find relevant research questions.</p>
+      <p style="font-size: 0.95rem; margin-bottom: 14px;"><strong>5. Context-Adapted Science</strong><br>Students learn how to conduct rigorous science with limited resources — repurposing local materials, building low-cost alternatives, and adapting protocols for tropical African conditions. This is innovation under constraint, a skill increasingly valued in global development.</p>
+      <p style="font-size: 0.95rem;"><strong>6. Thesis & Publication Opportunities</strong><br>Interns can develop research projects on species performance, substrate optimization, BSF bioconversion rates, contamination control, or circular economy integration — generating data suitable for undergraduate dissertations, master's theses, and peer-reviewed publications.</p>
+    </div>
+  </div>
+
+  <div class="objectives" style="margin-top: 32px;">
+    <h3 style="color: var(--dark-green); margin-bottom: 20px;">What Interns Learn</h3>
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+      <div style="padding: 12px; background: var(--light-green); border-radius: 8px;"><strong>🍄 Liquid Culture Preparation</strong><br>Nutrient solution formulation, sterilization, inoculation, and storage</div>
+      <div style="padding: 12px; background: var(--light-green); border-radius: 8px;"><strong>🧫 Sterile Transfer Technique</strong><br>Petri dish work, LC-to-LC transfer, grain-to-grain expansion under laminar flow</div>
+      <div style="padding: 12px; background: var(--light-green); border-radius: 8px;"><strong>🐛 BSF Lifecycle Management</strong><br>Egg collection, larval rearing, harvesting, and breeding optimization</div>
+      <div style="padding: 12px; background: var(--light-green); border-radius: 8px;"><strong>🔍 Quality Control & Contamination ID</strong><br>Screening cultures for mold, bacteria, and genetic degradation across generations</div>
+      <div style="padding: 12px; background: var(--light-green); border-radius: 8px;"><strong>📊 Research Documentation</strong><br>Batch logging, growth rate tracking, substrate efficiency measurement, data analysis</div>
+      <div style="padding: 12px; background: var(--light-green); border-radius: 8px;"><strong>♻️ Circular Economy Design</strong><br>Integrating mushroom and BSF systems for closed-loop waste-to-value conversion</div>
+    </div>
+  </div>
+
+  <div style="background: var(--dark-green); padding: 32px; border-radius: 12px; margin-top: 32px; text-align: center;">
+    <h3 style="color: var(--white); font-size: 1.2rem; margin-bottom: 12px;">Partner With Us</h3>
+    <p style="color: var(--white); opacity: 0.85; font-size: 0.95rem; max-width: 600px; margin: 0 auto 16px;">We welcome partnerships with universities, research institutions, and vocational training centres. Interns can spend 2-12 weeks at Wiseman Lab depending on their research objectives.</p>
+    <p style="color: var(--accent); font-weight: 600; font-size: 0.95rem;">Contact: info@rrfuganda.org · P.O. Box 1519, Kamwenge, Uganda</p>
+  </div>
+</section>
+
+<!-- OPEN SOURCE -->
+<section>
+  <div class="opensource">
+    <h2>Open-Source Knowledge</h2>
+    <p>All research findings, cultivation protocols, and technical guides produced by Wiseman Laboratory are published as open-source resources for refugee and host communities worldwide. Scientific knowledge should not be locked behind paywalls — especially for displaced people building solutions from the ground up.</p>
+    <div class="opensource-badges">
+      <span class="opensource-badge">Cultivation Guides</span>
+      <span class="opensource-badge">BSF Breeding Protocols</span>
+      <span class="opensource-badge">Infrastructure Designs</span>
+      <span class="opensource-badge">Training Curriculum</span>
+      <span class="opensource-badge">Research Data</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <h2>Get in Touch</h2>
+  <p>Wiseman Laboratory</p>
+  <p>Rwamwanja Rural Foundation (RRF)</p>
+  <p>P.O. Box 1519, Kamwenge District, Uganda</p>
+  <p>Email: info@rrfuganda.org</p>
+  <p>Website: rrfuganda.org</p>
+  <p>GEO AI Platform: gis.rrfuganda.org</p>
+  <p class="tagline">Built by refugees, for refugees. Science in service of community.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Wiseman Laboratory (Wey) — Rwamwanja Rural Foundation</p>
+  <p class="footer-tag">Science in Service of Community</p>
+</footer>
+
+</body>
+</html>

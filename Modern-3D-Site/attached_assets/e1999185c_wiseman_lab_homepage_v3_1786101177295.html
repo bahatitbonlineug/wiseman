@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wiseman Laboratory (Wey) — RRF</title>
+<style>
+:root {
+  --dark-green: #1a4d33;
+  --mid-green: #2d6e46;
+  --light-green: #c8e6d2;
+  --cream: #f5f1e8;
+  --dark-grey: #323232;
+  --white: #ffffff;
+  --accent: #d4a72c;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; color: var(--dark-grey); background: var(--cream); line-height: 1.7; }
+img { max-width: 100%; display: block; }
+
+/* NAV */
+nav { background: var(--dark-green); padding: 18px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+nav .logo { color: var(--white); font-size: 1.3rem; font-weight: 700; letter-spacing: 1px; }
+nav .logo span { color: var(--accent); }
+nav ul { display: flex; list-style: none; gap: 28px; }
+nav ul li a { color: var(--white); text-decoration: none; font-size: 0.9rem; opacity: 0.85; transition: opacity 0.2s; }
+nav ul li a:hover { opacity: 1; }
+
+/* HERO */
+.hero { position: relative; height: 75vh; min-height: 500px; overflow: hidden; }
+.hero-bg { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; opacity: 0.55; }
+.hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(26,77,51,0.85), rgba(45,110,70,0.6)); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px; }
+.hero-overlay h1 { color: var(--white); font-size: 3rem; font-weight: 800; margin-bottom: 16px; letter-spacing: 2px; }
+.hero-overlay h1 span { color: var(--accent); }
+.hero-overlay p { color: var(--white); font-size: 1.15rem; max-width: 700px; margin-bottom: 32px; opacity: 0.9; }
+.hero-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+.hero-btns a { padding: 14px 32px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: transform 0.2s; }
+.hero-btns a:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--accent); color: var(--dark-green); }
+.btn-outline { border: 2px solid var(--white); color: var(--white); }
+
+/* SECTIONS */
+section { padding: 80px 40px; max-width: 1200px; margin: 0 auto; }
+.section-tag { color: var(--mid-green); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; }
+.section-title { font-size: 2rem; font-weight: 800; color: var(--dark-green); margin-bottom: 24px; }
+.section-text { font-size: 1.05rem; color: var(--dark-grey); margin-bottom: 16px; }
+
+/* MVO GRID */
+.mvo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+.mvo-card { background: var(--white); padding: 32px; border-radius: 12px; border-top: 4px solid var(--mid-green); box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.mvo-card h3 { color: var(--dark-green); font-size: 1.1rem; margin-bottom: 12px; font-weight: 700; }
+.mvo-card p { font-size: 0.95rem; }
+.mvo-card .icon { font-size: 2rem; margin-bottom: 16px; }
+
+.objectives { background: var(--white); padding: 40px; border-radius: 12px; margin-top: 40px; }
+.objectives ol { padding-left: 20px; }
+.objectives ol li { margin-bottom: 10px; font-size: 0.95rem; }
+
+/* RESEARCH CARDS */
+.research-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 40px; }
+.research-card { background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.research-card img { width: 100%; height: 220px; object-fit: cover; }
+.research-card-body { padding: 28px; }
+.research-card-body h3 { color: var(--dark-green); font-size: 1.2rem; margin-bottom: 12px; }
+.research-card-body p { font-size: 0.95rem; }
+.research-card-body .tag { display: inline-block; background: var(--light-green); color: var(--dark-green); padding: 4px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-bottom: 12px; }
+
+/* SPECIES GRID */
+.species-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px; }
+.species-card { background: var(--white); padding: 24px; border-radius: 10px; border-left: 4px solid var(--mid-green); box-shadow: 0 1px 8px rgba(0,0,0,0.05); }
+.species-card h4 { color: var(--dark-green); font-size: 1rem; margin-bottom: 8px; }
+.species-card .latin { font-style: italic; color: var(--mid-green); font-size: 0.85rem; margin-bottom: 10px; }
+.species-card p { font-size: 0.88rem; }
+
+/* LC METHODS */
+.method-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px; }
+.method-card { background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.method-card img { width: 100%; height: 200px; object-fit: cover; }
+.method-card-body { padding: 24px; }
+.method-card-body .tag { display: inline-block; background: var(--accent); color: var(--dark-green); padding: 4px 14px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+.method-card-body h3 { color: var(--dark-green); font-size: 1.1rem; margin-bottom: 10px; }
+.method-card-body p { font-size: 0.88rem; margin-bottom: 8px; }
+.method-card-body .stat { font-size: 0.8rem; color: var(--mid-green); font-weight: 600; }
+
+/* BSF LIFECYCLE */
+.lifecycle { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; justify-content: center; }
+.lifecycle-stage { flex: 1; min-width: 140px; max-width: 160px; background: var(--white); padding: 20px; border-radius: 10px; text-align: center; border-bottom: 4px solid var(--mid-green); }
+.lifecycle-stage .num { background: var(--mid-green); color: var(--white); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-weight: 700; }
+.lifecycle-stage h4 { color: var(--dark-green); font-size: 0.9rem; margin-bottom: 8px; }
+.lifecycle-stage p { font-size: 0.8rem; }
+
+/* CIRCULAR ECONOMY */
+.circular { background: var(--white); padding: 48px; border-radius: 12px; margin-top: 32px; }
+.circular-chain { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
+.circular-step { display: flex; align-items: center; gap: 16px; padding: 16px; background: var(--light-green); border-radius: 8px; }
+.circular-step .step-num { background: var(--mid-green); color: var(--white); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+.circular-step p { font-size: 0.95rem; color: var(--dark-green); }
+
+/* LAB SECTION */
+.lab-hero { width: 100%; height: 350px; object-fit: cover; border-radius: 12px; margin-bottom: 32px; }
+.lab-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 32px; }
+.lab-card { background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.lab-card img { width: 100%; height: 220px; object-fit: cover; }
+.lab-card-body { padding: 24px; }
+.lab-card-body h3 { color: var(--dark-green); font-size: 1.1rem; margin-bottom: 10px; }
+.lab-card-body p { font-size: 0.9rem; }
+.lab-card-body .caption { font-size: 0.82rem; color: var(--mid-green); font-style: italic; margin-top: 8px; }
+
+.equipment-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 24px; }
+.equip-item { background: var(--white); padding: 14px; border-radius: 8px; text-align: center; border: 1px solid var(--light-green); }
+.equip-item .equip-icon { font-size: 1.5rem; margin-bottom: 8px; }
+.equip-item .equip-name { font-size: 0.8rem; font-weight: 600; color: var(--dark-green); }
+.equip-item .equip-desc { font-size: 0.72rem; color: var(--dark-grey); margin-top: 4px; }
+
+/* OPEN SOURCE */
+.opensource { background: var(--dark-green); padding: 60px 40px; border-radius: 12px; text-align: center; margin-top: 40px; }
+.opensource h2 { color: var(--white); font-size: 1.8rem; margin-bottom: 16px; }
+.opensource p { color: var(--white); opacity: 0.85; max-width: 600px; margin: 0 auto 24px; font-size: 1rem; }
+.opensource-badges { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.opensource-badge { background: rgba(255,255,255,0.15); color: var(--white); padding: 10px 24px; border-radius: 30px; font-size: 0.85rem; }
+
+
+/* NEWSLETTER */
+.newsletter { background: linear-gradient(135deg, #1a4d33, #2d6e46); padding: 80px 40px; text-align: center; }
+.newsletter h2 { color: #ffffff; font-size: 2rem; margin-bottom: 12px; font-weight: 800; }
+.newsletter h2 span { color: var(--accent); }
+.newsletter p { color: rgba(255,255,255,0.85); font-size: 1.05rem; max-width: 550px; margin: 0 auto 32px; }
+.newsletter-form { max-width: 480px; margin: 0 auto; }
+.newsletter-form .form-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.newsletter-form input[type="email"], .newsletter-form input[type="text"] { flex: 1; min-width: 200px; padding: 14px 18px; border: 2px solid rgba(255,255,255,0.2); border-radius: 8px; font-size: 1rem; background: rgba(255,255,255,0.1); color: #fff; font-family: inherit; }
+.newsletter-form input::placeholder { color: rgba(255,255,255,0.5); }
+.newsletter-form input:focus { outline: none; border-color: var(--accent); }
+.newsletter-form button { padding: 14px 32px; background: var(--accent); color: var(--dark-green); border: none; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background 0.2s, transform 0.1s; font-family: inherit; }
+.newsletter-form button:hover { background: #e6b93e; }
+.newsletter-form button:disabled { opacity: 0.6; cursor: not-allowed; }
+.newsletter-form button:active { transform: scale(0.97); }
+.newsletter-msg { padding: 12px 16px; border-radius: 8px; margin-top: 16px; font-size: 0.9rem; display: none; }
+.newsletter-msg.success { background: rgba(76,175,80,0.2); color: #b9f6ca; display: block; border: 1px solid rgba(76,175,80,0.4); }
+.newsletter-msg.error { background: rgba(244,67,54,0.15); color: #ff8a80; display: block; border: 1px solid rgba(244,67,54,0.3); }
+.newsletter-whatsapp { margin-top: 24px; }
+.newsletter-whatsapp a { display: inline-flex; align-items: center; gap: 8px; color: #25D366; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: opacity 0.2s; }
+.newsletter-whatsapp a:hover { opacity: 0.8; }
+
+
+/* IMPACT DASHBOARD */
+.impact-dashboard { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 40px; }
+.impact-stat { background: linear-gradient(135deg, var(--mid-green), var(--dark-green)); padding: 32px 20px; border-radius: 12px; text-align: center; color: var(--white); }
+.impact-stat .impact-num { font-size: 2.5rem; font-weight: 800; color: var(--accent); display: block; }
+.impact-stat .impact-label { font-size: 0.85rem; opacity: 0.85; margin-top: 4px; }
+.impact-stat .impact-icon { font-size: 1.8rem; margin-bottom: 8px; display: block; }
+
+/* PHOTO GALLERY */
+.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 32px; }
+.gallery-item { position: relative; overflow: hidden; border-radius: 10px; cursor: pointer; aspect-ratio: 1; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.gallery-item:hover img { transform: scale(1.05); }
+.gallery-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 12px; color: #fff; font-size: 0.85rem; }
+.gallery-lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 9999; justify-content: center; align-items: center; }
+.gallery-lightbox img { max-width: 90%; max-height: 90vh; border-radius: 8px; }
+.gallery-lightbox:target { display: flex; }
+
+/* PARTNER LOGOS */
+.partners-grid { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 32px; justify-content: center; align-items: center; }
+.partner-logo { background: var(--white); padding: 20px 32px; border-radius: 10px; border: 1px solid var(--light-green); text-align: center; min-width: 160px; box-shadow: 0 1px 6px rgba(0,0,0,0.04); }
+.partner-logo .partner-name { font-weight: 700; color: var(--dark-green); font-size: 0.95rem; }
+.partner-logo .partner-role { font-size: 0.78rem; color: var(--mid-green); margin-top: 4px; }
+
+/* TEAM */
+.team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
+.team-card { background: var(--white); padding: 28px; border-radius: 12px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.team-card .team-avatar { width: 100px; height: 100px; border-radius: 50%; background: var(--light-green); margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; }
+.team-card h4 { color: var(--dark-green); font-size: 1.05rem; margin-bottom: 4px; }
+.team-card .team-role { color: var(--mid-green); font-size: 0.85rem; font-weight: 600; margin-bottom: 10px; }
+.team-card p { font-size: 0.88rem; }
+
+/* TRAINING BOOKING */
+.training-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px; }
+.training-card { background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.06); border-top: 4px solid var(--accent); }
+.training-card .training-body { padding: 24px; }
+.training-card h4 { color: var(--dark-green); font-size: 1.05rem; margin-bottom: 8px; }
+.training-card .training-duration { font-size: 0.8rem; color: var(--mid-green); font-weight: 600; margin-bottom: 12px; }
+.training-card p { font-size: 0.88rem; margin-bottom: 16px; }
+.training-card .training-price { font-size: 1.3rem; font-weight: 800; color: var(--dark-green); }
+.training-card .training-price span { font-size: 0.8rem; font-weight: 400; color: var(--dark-grey); }
+.booking-form { background: var(--white); padding: 32px; border-radius: 12px; margin-top: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.booking-form .form-group { margin-bottom: 16px; }
+.booking-form label { display: block; font-weight: 600; color: var(--dark-green); font-size: 0.9rem; margin-bottom: 6px; }
+.booking-form input, .booking-form select, .booking-form textarea { width: 100%; padding: 12px; border: 2px solid var(--light-green); border-radius: 8px; font-size: 1rem; font-family: inherit; box-sizing: border-box; }
+.booking-form input:focus, .booking-form select:focus, .booking-form textarea:focus { outline: none; border-color: var(--mid-green); }
+.booking-form textarea { min-height: 100px; resize: vertical; }
+.booking-msg { padding: 14px; border-radius: 8px; margin-top: 16px; display: none; }
+.booking-msg.success { background: var(--light-green); color: var(--dark-green); display: block; }
+.booking-msg.error { background: #ffebee; color: #c62828; display: block; }
+
+/* DONATE */
+.donate-section { background: linear-gradient(135deg, var(--dark-green), var(--mid-green)); padding: 60px 40px; border-radius: 16px; text-align: center; margin-top: 40px; }
+.donate-section h2 { color: var(--white); font-size: 2rem; margin-bottom: 12px; }
+.donate-section p { color: rgba(255,255,255,0.85); max-width: 600px; margin: 0 auto 32px; font-size: 1.05rem; }
+.donate-amounts { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
+.donate-amount { background: rgba(255,255,255,0.15); color: var(--white); border: 2px solid rgba(255,255,255,0.2); padding: 16px 28px; border-radius: 10px; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+.donate-amount:hover { background: var(--accent); color: var(--dark-green); border-color: var(--accent); }
+.donate-btn { display: inline-block; padding: 16px 40px; background: var(--accent); color: var(--dark-green); border: none; border-radius: 30px; font-size: 1.1rem; font-weight: 800; text-decoration: none; transition: transform 0.2s; }
+.donate-btn:hover { transform: translateY(-2px); }
+.donate-methods { margin-top: 24px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+.donate-method { color: rgba(255,255,255,0.7); font-size: 0.85rem; }
+
+/* BLOG */
+.blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
+.blog-card { background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.blog-card .blog-date { background: var(--mid-green); color: var(--white); padding: 4px 12px; display: inline-block; font-size: 0.75rem; font-weight: 600; margin: 16px 16px 0; border-radius: 4px; }
+.blog-card-body { padding: 24px; }
+.blog-card-body h4 { color: var(--dark-green); font-size: 1.05rem; margin-bottom: 8px; }
+.blog-card-body p { font-size: 0.9rem; margin-bottom: 12px; }
+.blog-card-body .blog-meta { font-size: 0.8rem; color: var(--mid-green); }
+
+/* CONTACT FORM */
+.contact-form { background: var(--white); padding: 32px; border-radius: 12px; margin-top: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); max-width: 600px; margin-left: auto; margin-right: auto; }
+.contact-form .form-group { margin-bottom: 16px; }
+.contact-form label { display: block; font-weight: 600; color: var(--dark-green); font-size: 0.9rem; margin-bottom: 6px; }
+.contact-form input, .contact-form textarea { width: 100%; padding: 12px; border: 2px solid var(--light-green); border-radius: 8px; font-size: 1rem; font-family: inherit; box-sizing: border-box; }
+.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--mid-green); }
+.contact-form textarea { min-height: 120px; resize: vertical; }
+.contact-msg { padding: 14px; border-radius: 8px; margin-top: 16px; display: none; }
+.contact-msg.success { background: var(--light-green); color: var(--dark-green); display: block; }
+.contact-msg.error { background: #ffebee; color: #c62828; display: block; }
+
+/* DOCUMENT LIBRARY */
+.doc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 32px; }
+.doc-item { background: var(--white); padding: 20px; border-radius: 10px; display: flex; align-items: center; gap: 16px; border-left: 4px solid var(--mid-green); box-shadow: 0 1px 6px rgba(0,0,0,0.04); }
+.doc-item .doc-icon { font-size: 1.8rem; }
+.doc-item .doc-info { flex: 1; }
+.doc-item .doc-info h4 { color: var(--dark-green); font-size: 0.95rem; margin-bottom: 4px; }
+.doc-item .doc-info p { font-size: 0.82rem; color: var(--dark-grey); }
+.doc-item .doc-download { background: var(--light-green); color: var(--dark-green); padding: 8px 18px; border-radius: 6px; text-decoration: none; font-size: 0.82rem; font-weight: 600; }
+.doc-item .doc-download:hover { background: var(--mid-green); color: var(--white); }
+
+/* LANGUAGE TOGGLE */
+.lang-toggle { position: absolute; top: 50%; transform: translateY(-50%); right: 20px; display: flex; gap: 6px; }
+.lang-btn { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: var(--white); padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; cursor: pointer; transition: all 0.2s; }
+.lang-btn:hover, .lang-btn.active { background: var(--accent); color: var(--dark-green); border-color: var(--accent); }
+
+/* RESPONSIVE ADDITIONS */
+@media (max-width: 768px) {
+  .impact-dashboard { grid-template-columns: repeat(2, 1fr); }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .training-options { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: 1fr; }
+  .blog-grid { grid-template-columns: 1fr; }
+  .doc-grid { grid-template-columns: 1fr; }
+  .partners-grid { gap: 12px; }
+  .partner-logo { min-width: 120px; padding: 14px 20px; }
+}
+
+/* CONTACT */
+.contact { background: var(--cream); padding: 60px 40px; text-align: center; }
+.contact h2 { color: var(--dark-green); font-size: 1.8rem; margin-bottom: 16px; }
+.contact p { color: var(--dark-grey); font-size: 1rem; margin-bottom: 8px; }
+.contact .tagline { color: var(--mid-green); font-weight: 600; margin-top: 20px; font-size: 1.1rem; }
+
+/* FOOTER */
+footer { background: var(--dark-green); padding: 32px 40px; text-align: center; }
+footer p { color: var(--white); opacity: 0.7; font-size: 0.85rem; }
+footer .footer-tag { color: var(--accent); margin-top: 8px; font-weight: 600; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  nav ul { display: none; }
+  .hero-overlay h1 { font-size: 2rem; }
+  .mvo-grid { grid-template-columns: 1fr; }
+  .research-grid { grid-template-columns: 1fr; }
+  .method-grid { grid-template-columns: 1fr; }
+  .species-grid { grid-template-columns: 1fr; }
+  .equipment-grid { grid-template-columns: repeat(2, 1fr); }
+  .lifecycle-stage { min-width: 100px; }
+  section { padding: 50px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">WISEMAN <span>LAB</span></div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#mushroom">Mushroom</a></li>
+    <li><a href="#bsf">BSF</a></li>
+    <li><a href="#circular">Circular Economy</a></li>
+    <li><a href="#food-processing">Food Processing</a></li>
+    <li><a href="#lab">Our Lab</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#training">Training</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#docs">Library</a></li>
+    <li><a href="#donate">Donate</a></li>
+    <li><a href="#newsletter">Newsletter</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+<div class="lang-toggle"><button class="lang-btn active" data-lang="en" onclick="setLang('en',this)">EN</button><button class="lang-btn" data-lang="kin" onclick="setLang('kin',this)">KIN</button><button class="lang-btn" data-lang="sw" onclick="setLang('sw',this)">SW</button></div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <img class="hero-bg" src="https://base44.app/api/apps/6a6622ccc60b84318b61753d/files/mp/public/6a6622ccc60b84318b61753d/565f0d91d_wiseman_lab_researcher.jpg" alt="Wiseman Lab - Researcher preparing liquid culture">
+  <div class="hero-overlay">
+    <h1>Science in Service <span>of Community</span></h1>
+    <p>The research and innovation arm of the Rwamwanja Rural Foundation — advancing refugee-led science in mycology, entomology, and circular economy systems from Rwamwanja Refugee Settlement, Uganda.</p>
+    <div class="hero-btns">
+      <a href="#mushroom" class="btn-primary">Explore Our Research</a>
+      <a href="#lab" class="btn-outline">Our Lab</a>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-tag">Who We Are</div>
+  <div class="section-title">Wiseman Laboratory (Wey)</div>
+  <p class="section-text">Wiseman Laboratory is where displaced people become scientists. Based inside Rwamwanja Refugee Settlement in Kamwenge District, Uganda, we conduct applied research in mushroom cultivation, Black Soldier Fly breeding, and circular economy systems. We turn displacement into discovery — building open-source, low-cost solutions that work where infrastructure doesn't.</p>
+  <p class="section-text">We are part of the Rwamwanja Rural Foundation (RRF), a refugee-led nonprofit serving 12,000+ beneficiaries across 7 refugee settlements for over 11 years. RRF is a 2023 Lush Spring Prize and 2024 Webby Award recipient.</p>
+
+  <div class="mvo-grid">
+    <div class="mvo-card">
+      <div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#d9a740" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+      <h3>Mission</h3>
+      <p>To advance refugee-led scientific research in mycology, entomology, and circular economy systems — transforming displacement into discovery through open-source, low-cost solutions that empower communities to convert waste into food, income, and environmental restoration.</p>
+    </div>
+    <div class="mvo-card">
+      <div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#d9a740" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+      <h3>Vision</h3>
+      <p>A world where refugee and host communities are recognized as producers of scientific knowledge, not just recipients of aid — where displaced people lead research that solves their own challenges and creates replicable models globally.</p>
+    </div>
+    <div class="mvo-card">
+      <div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#d9a740" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6a1 1 0 0 1 1 1v1h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V3a1 1 0 0 1 1-1z"/><line x1="9" y1="10" x2="15" y2="10"/><line x1="9" y1="14" x2="15" y2="14"/><line x1="9" y1="18" x2="13" y2="18"/></svg></div>
+      <h3>Objectives</h3>
+      <p>11 research-focused objectives spanning mushroom cultivation optimization, BSF breeding science, liquid culture formulations, substrate research, open-source knowledge, and university partnerships.</p>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h3 style="color: var(--dark-green); margin-bottom: 20px;">Our 11 Research Objectives</h3>
+    <ol>
+      <li>Research and optimize mushroom cultivation techniques (liquid culture, grain-to-grain transfer, species selection) for tropical African refugee contexts</li>
+      <li>Advance BSF breeding science through lifecycle optimization, substrate research, and genetic selection for maximum protein yield</li>
+      <li>Study and document performance of 8+ mushroom species under tropical African conditions</li>
+      <li>Develop optimized liquid culture nutrient formulations suited to locally available materials</li>
+      <li>Research BSF larval substrate formulations for maximum protein content and fastest bioconversion rates</li>
+      <li>Investigate BSF frass as a mushroom substrate supplement and soil amendment</li>
+      <li>Study the integration of mushroom and BSF systems in a closed-loop circular economy</li>
+      <li>Develop and publish open-source cultivation protocols and training curricula for refugee-led mycology and entomology</li>
+      <li>Build a specimen bank and culture library of adapted mushroom strains and BSF breeding lines</li>
+      <li>Generate peer-reviewed research data on species performance, substrate efficiency, and breeding optimization in displacement contexts</li>
+      <li>Partner with universities and research institutions to position Wiseman Lab as a hub for refugee-led bioeconomy innovation</li>
+    </ol>
+  </div>
+</section>
+
+<!-- MUSHROOM RESEARCH -->
+<section id="mushroom">
+  <div class="section-tag">Research Area 1</div>
+  <div class="section-title">Mushroom Research</div>
+  <p class="section-text">Wiseman Laboratory conducts applied mycology research focused on mushroom species cultivation, spawn multiplication, and substrate optimization for tropical African contexts. Our work bridges traditional knowledge with modern lab techniques to make mushroom farming accessible, scalable, and profitable for refugee and host communities.</p>
+
+  <h3 style="color: var(--dark-green); margin-top: 40px; margin-bottom: 8px;">Spawn Production Methods</h3>
+  <p style="font-size: 0.95rem; margin-bottom: 24px;">Wiseman Lab uses three complementary propagation techniques to produce spawn at scale — from initial culture isolation to exponential expansion.</p>
+
+  <div class="method-grid">
+    <div class="method-card">
+      <img src="https://base44.app/api/apps/6a6622ccc60b84318b61753d/files/mp/public/6a6622ccc60b84318b61753d/565f0d91d_wiseman_lab_researcher.jpg" alt="Researcher preparing liquid culture">
+      <div class="method-card-body">
+        <span class="tag">Method 1</span>
+        <h3>Liquid Culture (LC)</h3>
+        <p>Nutrient-rich solution with live, isolated mycelium. 50% faster colonization than spore-based methods.</p>
+        <p>Three tested recipes: honey, light malt extract, and corn syrup — all using locally available materials.</p>
+        <p class="stat">10ml LC → 10+ grain bags</p>
+      </div>
+    </div>
+    <div class="method-card">
+      <img src="https://media.base44.com/images/public/whatsapp/6a6622ccc60b84318b61753d/your_agent/6a6622ccc60b84318b61753e/c44043a55_whatsapp_image_1026294556948544.jpg" alt="LC-to-LC Transfer">
+      <div class="method-card-body">
+        <span class="tag">Method 2</span>
+        <h3>LC-to-LC Transfer</h3>
+        <p>Colonized liquid culture inoculates fresh nutrient solution — no spores or tissue needed after first generation.</p>
+        <p>Fastest and most cost-effective expansion method. Preserves exact genetics (clone).</p>
+        <p class="stat">1 jar → 10 → 100 → 1,000 in 3 generations</p>
+      </div>
+    </div>
+    <div class="method-card">
+      <img src="https://media.base44.com/images/public/whatsapp/6a6622ccc60b84318b61753d/your_agent/6a6622ccc60b84318b61753e/c44043a55_whatsapp_image_1026294556948544.jpg" alt="Grain-to-Grain Transfer">
+      <div class="method-card-body">
+        <span class="tag">Method 3</span>
+        <h3>Grain-to-Grain (G2G)</h3>
+        <p>Colonized grain spawn transferred to fresh sterilized grain for rapid multiplication.</p>
+        <p>Sorghum and millet as ideal grains for tropical Africa. Colonization in 7-10 days.</p>
+        <p class="stat">1 jar → 1,000 units in 3 generations (21-30 days)</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="color: var(--dark-green); margin-top: 48px; margin-bottom: 8px;">Mushroom Species We Study</h3>
+  <div class="species-grid">
+    <div class="species-card">
+      <h4>Oyster Mushrooms</h4>
+      <p class="latin">Pleurotus ostreatus, P. djamor, P. citrinopileatus</p>
+      <p>Most cultivated in Uganda. Protein-rich, adaptable to crop residues. Grey, pink, and golden varieties. Antimicrobial properties.</p>
+    </div>
+    <div class="species-card">
+      <h4>Paddy Straw</h4>
+      <p class="latin">Volvariella volvacea</p>
+      <p>Rapid growth in tropical heat (28-35C). 10-14 day cycle. Medicinal and nutritional properties.</p>
+    </div>
+    <div class="species-card">
+      <h4>Reishi</h4>
+      <p class="latin">Ganoderma lucidum</p>
+      <p>Medicinal. Triterpenes and beta-glucans. Immune modulation, anti-inflammatory. Tincture research.</p>
+    </div>
+    <div class="species-card">
+      <h4>Lion's Mane</h4>
+      <p class="latin">Hericium erinaceus</p>
+      <p>Stimulates nerve growth factor synthesis. Cognitive and nervous system health benefits.</p>
+    </div>
+    <div class="species-card">
+      <h4>Turkey Tail</h4>
+      <p class="latin">Trametes versicolor</p>
+      <p>PSK and PSP compounds. Immune system support. Studied alongside chemotherapy in cancer care.</p>
+    </div>
+    <div class="species-card">
+      <h4>Shiitake</h4>
+      <p class="latin">Lentinula edodes</p>
+      <p>Lentinan beta-glucan. Immune-enhancing. Higher market value. Log-based cultivation research.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BSF RESEARCH -->
+<section id="bsf">
+  <div class="section-tag">Research Area 2</div>
+  <div class="section-title">Black Soldier Fly Breeding Research</div>
+  <p class="section-text">Wiseman Laboratory conducts entomological research on Hermetia illucens (Black Soldier Fly) to optimize breeding, egg production, larval growth, and harvesting for waste-to-value conversion. Our BSF Innovation Centre processes 500+ kg of organic waste weekly, producing protein feed and organic fertilizer for refugee and host communities.</p>
+
+  <div class="research-grid">
+    <div class="research-card">
+      <img src="https://base44.app/api/apps/6a6622ccc60b84318b61753d/files/mp/public/6a6622ccc60b84318b61753d/7fc88246d_bsf_photo4.jpg" alt="BSF larvae">
+      <div class="research-card-body">
+        <span class="tag">Protein Feed</span>
+        <h3>BSF Protein Larvae</h3>
+        <p>35-42% protein content. Rich in lauric acid. Replaces expensive imported fish meal. Suitable for poultry, fish, and pet feed.</p>
+      </div>
+    </div>
+    <div class="research-card">
+      <img src="https://base44.app/api/apps/6a6622ccc60b84318b61753d/files/mp/public/6a6622ccc60b84318b61753d/e75ba290c_bsf_photo5.jpg" alt="Organic fertilizer">
+      <div class="research-card-body">
+        <span class="tag">Organic Fertilizer</span>
+        <h3>Frass (Organic Fertilizer)</h3>
+        <p>Rich in NPK. Contains chitin (natural pest deterrent). Improves soil structure. Higher nutrient density than traditional compost.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="color: var(--dark-green); margin-top: 48px; margin-bottom: 8px;">BSF Life Cycle — 6 Stages</h3>
+  <div class="lifecycle">
+    <div class="lifecycle-stage">
+      <div class="num">1</div>
+      <h4>Egg</h4>
+      <p>Up to 500 eggs per female. Hatch in 3-4 days at 27-32C.</p>
+    </div>
+    <div class="lifecycle-stage">
+      <div class="num">2</div>
+      <h4>Neonate</h4>
+      <p>Less than 1mm. Highly vulnerable. Feed immediately. 1-2 days.</p>
+    </div>
+    <div class="lifecycle-stage">
+      <div class="num">3</div>
+      <h4>Larva</h4>
+      <p>Main growth phase. 7-15 days. Voracious waste consumption.</p>
+    </div>
+    <div class="lifecycle-stage">
+      <div class="num">4</div>
+      <h4>Pre-Pupa</h4>
+      <p>Darkens, stops feeding. Self-harvests. Highest nutrition. 2-5 days.</p>
+    </div>
+    <div class="lifecycle-stage">
+      <div class="num">5</div>
+      <h4>Pupa</h4>
+      <p>Metamorphosis. Non-feeding. 7-14 days.</p>
+    </div>
+    <div class="lifecycle-stage">
+      <div class="num">6</div>
+      <h4>Adult</h4>
+      <p>Lives 5-8 days. Doesn't eat. Focus: reproduction only.</p>
+    </div>
+  </div>
+
+  <h3 style="color: var(--dark-green); margin-top: 48px; margin-bottom: 16px;">Breeding Optimization Research</h3>
+  <div class="species-grid">
+    <div class="species-card">
+      <h4>Mating Success</h4>
+      <p>Light quality, adult density, and controlled mating programs for trait selection (growth rate, protein content).</p>
+    </div>
+    < <div class="species-card">
+      <h4>Egg Production</h4>
+      <p>Optimal temperature 27-32C, humidity 50-70%. Wooden egg traps with corrugated surfaces.</p>
+    </div>
+    <div class="species-card">
+      <h4>Genomic Research</h4>
+      <p>BSF genome mapped. Identifying genetic markers for high-protein, fast-growing strains. Selective breeding.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CIRCULAR ECONOMY -->
+<section id="circular">
+  <div class="section-tag">Integration</div>
+  <div class="section-title">Integrated Circular Economy Model</div>
+  <p class="section-text">Wiseman Laboratory connects mushroom cultivation and BSF bioconversion into a single closed-loop circular economy — waste becomes food, food becomes waste, and the cycle continues.</p>
+
+  <div class="circular">
+    <div class="circular-chain">
+      <div class="circular-step"><div class="step-num">1</div><p>Organic waste collected from households, markets, and institutions</p></div>
+      <div class="circular-step"><div class="step-num">2</div><p>BSF larvae consume waste, producing protein feed + frass fertilizer</p></div>
+      <div class="circular-step"><div class="step-num">3</div><p>Frass fertilizer applied to mushroom substrate (nitrogen boost)</p></div>
+      <div class="circular-step"><div class="step-num">4</div><p>Mushroom spent substrate feeds back to BSF larvae</p></div>
+      <div class="circular-step"><div class="step-num">5</div><p>BSF protein feed supports community poultry and fish farming</p></div>
+      <div class="circular-step"><div class="step-num">6</div><p>Mushroom harvest provides nutritious food for the community</p></div>
+      <div class="circular-step"><div class="step-num">7</div><p>All organic by-products return to the cycle</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LAB -->
+<section id="lab">
+  <div class="section-tag">Infrastructure</div>
+  <div class="section-title">Our Laboratory</div>
+  <p class="section-text">RRF operates a fully equipped Mushroom Spawn Production Laboratory at Base Camp II Village, Kamwenge District, Uganda — established to address the non-availability of quality spawn in Rwamwanja Refugee Settlement. The laboratory is fully operational and producing spawn for farmers across the settlement.</p>
+
+  <img class="lab-hero" src="https://media.base44.com/images/public/whatsapp/6a6622ccc60b84318b61753d/your_agent/6a6622ccc60b84318b61753e/5ceba8eb0_whatsapp_image_1507478367844898.jpg" alt="Wiseman Lab — Full Room View">
+
+  <div class="lab-grid">
+    <div class="lab-card">
+      <img src="https://media.base44.com/images/public/whatsapp/6a6622ccc60b84318b61753d/your_agent/6a6622ccc60b84318b61753e/fe8100ce7_whatsapp_image_1410249301058159.jpg" alt="Magnetic Stirrer and Scale">
+      <div class="lab-card-body">
+        <h3>Magnetic Stirrer + Precision Scale</h3>
+        <p>Magnetic stirrer with hot plate for dissolving nutrient solutions. Digital scale for precise measurement of dextrose, agar, and culture media chemicals.</p>
+        <p class="caption">Voltage stabilizer protects lab equipment from Uganda's power fluctuations.</p>
+      </div>
+    </div>
+    <div class="lab-card">
+      <img src="https://media.base44.com/images/public/whatsapp/6a6622ccc60b84318b61753d/your_agent/6a6622ccc60b84318b61753e/c44043a55_whatsapp_image_1026294556948544.jpg" alt="Liquid Culture Bottles and Petri Dishes">
+      <div class="lab-card-body">
+        <h3>Liquid Culture + Petri Dishes</h3>
+        <p>Colonized liquid culture in repurposed glass jars. Stacked petri dishes for agar culture work and species isolation. Impulse sealer for spawn bag closure.</p>
+        <p class="caption">Resourceful low-cost adaptation — Uganda Waragi bottles reused as culture vessels.</p>
+      </div>
+    </div>
+    <div class="lab-card">
+      <img src="https://media.base44.com/images/public/whatsapp/6a6622ccc60b84318b61753d/your_agent/6a6622ccc60b84318b61753e/51c0e33de_whatsapp_image_1816206529344875.jpg" alt="Colonized Mycelium Culture">
+      <div class="lab-card-body">
+        <h3>Colonized Mycelium Culture</h3>
+        <p>Petri dish showing dense, healthy white mycelium colonization. Condensation droplets indicate active respiration. No contamination visible — clean master culture ready for LC-to-LC or G2G transfer.</p>
+        <p class="caption">Master culture — the starting point for all spawn expansion.</p>
+      </div>
+    </div>
+    <div class="lab-card">
+      <img src="https://media.base44.com/images/public/whatsapp/6a6622ccc60b84318b61753d/your_agent/6a6622ccc60b84318b61753e/f747abb4b_whatsapp_image_1026430043698014.jpg" alt="Grain Spawn Bags">
+      <div class="lab-card-body">
+        <h3>Grain Spawn Production</h3>
+        <p>Wheat and rice grain spawn bags with visible mycelium colonization. Sealed with impulse sealer. Non-absorbent cotton filter plugs allow gas exchange while blocking contaminants.</p>
+        <p class="caption">Ready for distribution to farmers across the settlement.</p>
+      </div>
+    </div>
+    <div class="lab-card">
+      <img src="https://base44.app/api/apps/6a6622ccc60b84318b61753d/files/mp/public/6a6622ccc60b84318b61753d/565f0d91d_wiseman_lab_researcher.jpg" alt="Researcher preparing liquid culture">
+      <div class="lab-card-body">
+        <h3>Liquid Culture Preparation</h3>
+        <p>Lab technician in full PPE preparing nutrient solution for liquid culture. Graduated cylinder for precise measurement, sterile handling protocols, and real-time documentation of every batch.</p>
+        <p class="caption">Full PPE, sterile technique, batch logging — research-grade protocol in a refugee settlement.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="color: var(--dark-green); margin-top: 40px; margin-bottom: 16px;">Key Equipment Inventory</h3>
+  <div class="equipment-grid">
+    <div class="equip-item"><div class="equip-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#275a36" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div><div class="equip-name">Autoclave</div><div class="equip-desc">Steam sterilization at 15 psi</div></div>
+    <div class="equip-item"><div class="equip-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#275a36" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2"/><path d="M17.73 6.27A2.5 2.5 0 1 1 19.5 11H2"/><path d="M14.59 17.41A2 2 0 1 0 16 14H2"/></svg></div><div class="equip-name">Laminar Flow Hood</div><div class="equip-desc">Sterile inoculation workspace</div></div>
+    <div class="equip-item"><div class="equip-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#275a36" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.5" y1="4.5" x2="19.5" y2="19.5"/><line x1="19.5" y1="4.5" x2="4.5" y2="19.5"/><polyline points="8 6 12 2 16 6"/><polyline points="8 18 12 22 16 18"/><polyline points="6 8 2 12 6 16"/><polyline points="18 8 22 12 18 16"/></svg></div><div class="equip-name">Deep Freeze Chamber</div><div class="equip-desc">Spawn storage at optimal temp</div></div>
+    <div class="equip-item"><div class="equip-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#275a36" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg></div><div class="equip-name">BOD Incubator</div><div class="equip-desc">Controlled temperature incubation</div></div>
+    <div class="equip-item"><div class="equip-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#275a36" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8"/><path d="M6 18l3-3"/><path d="M9 15L4 10"/><path d="M4 10l2-2"/><path d="M6 8l2 2"/><circle cx="14" cy="6" r="2"/><path d="M14 8v4"/><path d="M12 12h4"/></svg></div><div class="equip-name">pH Meter</div><div class="equip-desc">Substrate acidity control (6.5-7.0)</div></div>
+    <div class="equip-item"><div class="equip-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#275a36" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="equip-name">UV Lamp</div><div class="equip-desc">Air and surface sterilization</div></div>
+    <div class="equip-item"><div class="equip-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#275a36" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6L5 18a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><line x1="7" y1="14" x2="17" y2="14"/></svg></div><div class="equip-name">Agar Agar</div><div class="equip-desc">Culture plate solidifying agent</div></div>
+    <div class="equip-item"><div class="equip-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#275a36" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V2"/><path d="M12 6c-2 0-4-1-4-3 2 0 4 1 4 3z"/><path d="M12 6c2 0 4-1 4-3-2 0-4 1-4 3z"/><path d="M12 10c-2 0-4-1-4-3 2 0 4 1 4 3z"/><path d="M12 10c2 0 4-1 4-3-2 0-4 1-4 3z"/><path d="M12 14c-2 0-4-1-4-3 2 0 4 1 4 3z"/><path d="M12 14c2 0 4-1 4-3-2 0-4 1-4 3z"/><path d="M12 18c-2 0-4-1-4-3 2 0 4 1 4 3z"/><path d="M12 18c2 0 4-1 4-3-2 0-4 1-4 3z"/></svg></div><div class="equip-name">Grain (Wheat/Rice)</div><div class="equip-desc">Spawn carrier substrate</div></div>
+    <div class="equip-item"><div class="equip-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#275a36" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div><div class="equip-name">Magnetic Stirrer</div><div class="equip-desc">Nutrient solution preparation</div></div>
+    <div class="equip-item"><div class="equip-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#275a36" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0z"/><path d="M19 7l3 6a3 3 0 0 1-6 0z"/><rect x="8" y="17" width="8" height="4" rx="1"/></svg></div><div class="equip-name">Precision Scale</div><div class="equip-desc">Chemical and media measurement</div></div>
+    <div class="equip-item"><div class="equip-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#275a36" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M6 8h12v4a6 6 0 0 1-12 0z"/></svg></div><div class="equip-name">Voltage Stabilizer</div><div class="equip-desc">Power fluctuation protection</div></div>
+    <div class="equip-item"><div class="equip-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#275a36" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><line x1="12" y1="3" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="21"/><line x1="3" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="21" y2="12"/></svg></div><div class="equip-name">Petri Dishes</div><div class="equip-desc">Agar culture and isolation</div></div>
+  </div>
+
+  <h3 style="color: var(--dark-green); margin-top: 40px; margin-bottom: 16px;">Planned Expansion</h3>
+  <div class="species-grid">
+    <div class="species-card"><h4>BSF Breeding Chamber</h4><p>Controlled lighting for mating optimization and year-round egg production.</p></div>
+    <div class="species-card"><h4>Frass Analysis Station</h4><p>Fertilizer formulation testing for specific crop types and soil conditions.</p></div>
+    <div class="species-card"><h4>Culture Library</h4><p>Specimen bank of adapted mushroom strains and BSF breeding lines.</p></div>
+    <div class="species-card"><h4>Fruiting Chambers</h4><p>Climate-controlled environments for year-round mushroom production.</p></div>
+    <div class="species-card"><h4>IoT Monitoring</h4><p>Temperature and humidity sensors throughout lab and BSF Centre.</p></div>
+    <div class="species-card"><h4>Tissue Culture Lab</h4><p>Mushroom tissue culture and species preservation capabilities.</p></div>
+  </div>
+</section>
+
+
+
+<!-- FOOD PROCESSING RESEARCH -->
+<section id="food-processing">
+  <div class="section-tag">Research Area 3</div>
+  <div class="section-title">Food Processing & Preservation Research</div>
+  <p class="section-text">Wiseman Laboratory researches all possible ways of food processing, preservation, and value addition — because food security doesn't end at harvest. In a refugee settlement where post-harvest losses can destroy months of work in days, how you process, dry, and add value to food determines whether a community eats or loses everything.</p>
+
+  <p class="section-text">Our food processing research explores solar drying, electric dehydration, fermentation, smoking, and low-cost preservation technologies. We test every method against three criteria: nutritional retention, scalability in resource-constrained settings, and value addition potential — turning raw perishable harvest into shelf-stable, market-ready products.</p>
+
+  <div class="lab-grid" style="grid-template-columns: 1fr 1fr; margin-top: 32px;">
+    <div class="lab-card">
+      <img src="https://base44.app/api/apps/6a6622ccc60b84318b61753d/files/mp/public/6a6622ccc60b84318b61753d/c77f56fe3_wiseman_lab_solar_dryer1.jpg" alt="Solar dryer community demonstration" style="height: 260px;">
+      <div class="lab-card-body">
+        <h3>Solar Food Dryer — Field Testing</h3>
+        <p>Community demonstration of a solar box dryer with glass lid and reflective interior. Uses only solar energy — no electricity, no fuel. Dries mushrooms, vegetables, and BSF larvae while retaining up to 80% of nutritional value.</p>
+        <p class="caption">Community training: solar dryer demonstration at Rwamwanja Refugee Settlement.</p>
+      </div>
+    </div>
+    <div class="lab-card">
+      <img src="https://base44.app/api/apps/6a6622ccc60b84318b61753d/files/mp/public/6a6622ccc60b84318b61753d/038a93d0e_wiseman_lab_solar_dryer2.jpg" alt="iMaKe solar food dryer units" style="height: 260px;">
+      <div class="lab-card-body">
+        <h3>iMaKe Food Dryer — Technology Evaluation</h3>
+        <p>Dual-unit solar dryer system under evaluation for BSF larvae drying and mushroom preservation. Glass-lid design with reflective lining maximises heat capture. Critical for scaling BSF production to 1 ton/month — fresh larvae spoil within hours without drying.</p>
+        <p class="caption">Solar dryer technology evaluation — zero-energy food preservation for refugee contexts.</p>
+      </div>
+    </div>
+    <div class="lab-card">
+      <img src="https://base44.app/api/apps/6a6622ccc60b84318b61753d/files/mp/public/6a6622ccc60b84318b61753d/a32220974_wiseman_lab_electric_dehydrator.jpg" alt="Electric dehydrator loaded with mushroom products" style="height: 260px;">
+      <div class="lab-card-body">
+        <h3>Electric Solar Dryer — Value Addition</h3>
+        <p>Electric solar dryer used for value addition into mushroom products. Fresh oyster mushrooms have a shelf life of 3-5 days and sell at low prices. Dehydration transforms them into a shelf-stable premium product lasting 12+ months — increasing market value by 5-10x.</p>
+        <p class="caption">Value addition: fresh mushrooms (3-day shelf life, low price) → dried product (12-month shelf life, premium price).</p>
+      </div>
+    </div>
+    <div class="lab-card">
+      <img src="https://base44.app/api/apps/6a6622ccc60b84318b61753d/files/mp/public/6a6622ccc60b84318b61753d/6c85cf364_wiseman_lab_packaging.jpg" alt="Weighing and packaging value-added mushroom products for market" style="height: 260px;">
+      <div class="lab-card-body">
+        <h3>Value-Added Mushroom Products — Market Ready</h3>
+        <p>Dried mushroom products weighed on digital scale and packaged for market distribution. Value addition transforms a perishable 3-day product into a shelf-stable commodity — unlocking access to distant markets, restaurants, and export buyers that fresh mushrooms cannot reach.</p>
+        <p class="caption">From lab research to market-ready value-added product — the complete mushroom value chain.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="color: var(--dark-green); margin-top: 48px; margin-bottom: 16px;">Why Food Processing Research Matters</h3>
+  <div class="species-grid">
+    <div class="species-card">
+      <h4>Post-Harvest Loss Prevention</h4>
+      <p>In tropical climates, fresh produce spoils within 2-5 days. Without processing, up to 40% of harvested food is lost. Drying extends shelf life from days to months.</p>
+    </div>
+    <div class="species-card">
+      <h4>Nutritional Retention</h4>
+      <p>Sun-drying preserves more vitamins than open-air drying. Controlled solar drying retains up to 80% of nutrients vs 50% for traditional open-sun methods.</p>
+    </div>
+    <div class="species-card">
+      <h4>Value Addition & Income</h4>
+      <p>Dried and processed products have 5-10x higher market value per kg than fresh. Value addition transforms perishable mushrooms into shelf-stable products reaching distant markets, restaurants, and export buyers — multiplying farmer income.</p>
+    </div>
+    <div class="species-card">
+      <h4>Energy Independence</h4>
+      <p>Solar drying requires zero electricity or fuel. In settlements with unreliable power, this is the only viable preservation method at scale.</p>
+    </div>
+    <div class="species-card">
+      <h4>BSF Scale-Up Enabler</h4>
+      <p>Fresh BSF larvae spoil within 6 hours. Drying is mandatory for storage, transport, and market sale. Without solar dryers, 1-ton/month production is impossible.</p>
+    </div>
+    <div class="species-card">
+      <h4>Circular Economy Linkage</h4>
+      <p>Dried mushroom substrate feeds BSF larvae. Dried larvae become protein feed. Dried vegetables feed families. Every drying step extends the circular economy loop.</p>
+    </div>
+  </div>
+
+  <div class="objectives" style="margin-top: 32px;">
+    <h3 style="color: var(--dark-green); margin-bottom: 20px;">Processing Methods We Research</h3>
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+      <div style="padding: 12px; background: var(--light-green); border-radius: 8px;"><strong>☀️ Solar Drying</strong><br>Box dryers, cabinet dryers, and hybrid solar-mechanical systems for mushrooms, larvae, and vegetables</div>
+      <div style="padding: 12px; background: var(--light-green); border-radius: 8px;"><strong>Smoking</strong><br>Traditional and improved smoking techniques for fish and protein preservation</div>
+      <div style="padding: 12px; background: var(--light-green); border-radius: 8px;"><strong>🫙 Fermentation</strong><br>Lactic acid fermentation for vegetable preservation and probiotic food development</div>
+      <div style="padding: 12px; background: var(--light-green); border-radius: 8px;"><strong>📦 Storage Optimization</strong><br>Low-cost storage solutions: vacuum sealing, desiccant systems, and hermetic containers</div>
+    </div>
+  </div>
+
+  <div style="background: var(--dark-green); padding: 32px; border-radius: 12px; margin-top: 32px; text-align: center;">
+    <h3 style="color: var(--white); font-size: 1.15rem; margin-bottom: 12px;">"We don't just grow food — we research every possible way to process, preserve, and add value to it."</h3>
+    <p style="color: var(--accent); font-weight: 600; font-size: 0.9rem;">Wiseman Laboratory — Food Processing Research</p>
+  </div>
+</section>
+
+<!-- INTERNSHIP & ACADEMIC TRAINING -->
+<section id="internship">
+  <div class="section-tag">Academic Partnership</div>
+  <div class="section-title">Internship & Academic Training</div>
+  <p class="section-text">Wiseman Laboratory serves as a hands-on training site for university students, researchers, and vocational trainees — bridging the gap between classroom theory and field-level scientific practice in a real refugee settlement context. Our internship programme gives students direct experience in mycology, entomology, and circular economy systems that no textbook can teach.</p>
+
+  <div class="lab-grid" style="grid-template-columns: 1fr 1fr;">
+    <div class="lab-card">
+      <img src="https://base44.app/api/apps/6a6622ccc60b84318b61753d/files/mp/public/6a6622ccc60b84318b61753d/431023478_wiseman_lab_internship.jpg" alt="Internship student learning spawn production at Wiseman Lab" style="height: 280px;">
+      <div class="lab-card-body">
+        <h3>Spawn Production Training</h3>
+        <p>Internship student being taken through the full spawn production pipeline — from liquid culture preparation and petri dish inoculation to grain-to-grain transfer and quality control screening. Hands-on, supervised, documented.</p>
+        <p class="caption">University intern learning sterile transfer technique under lab supervision at Wiseman Lab.</p>
+      </div>
+    </div>
+    <div style="padding: 20px 0;">
+      <h3 style="color: var(--dark-green); margin-bottom: 16px;">Why This Matters for Academic Purposes</h3>
+      <p style="font-size: 0.95rem; margin-bottom: 14px;"><strong>1. Field-Based Research Experience</strong><br>Students work in a real operating laboratory inside a refugee settlement — not a simulated campus lab. They encounter real contamination challenges, power stability issues, substrate variability, and tropical climate constraints that shape research design in ways textbooks cannot capture.</p>
+      <p style="font-size: 0.95rem; margin-bottom: 14px;"><strong>2. Applied Mycology & Entomology</strong><br>Interns gain practical skills in liquid culture preparation, LC-to-LC transfer, grain-to-grain expansion, BSF breeding cycle management, and substrate formulation — skills directly applicable to food security, waste management, and sustainable agriculture careers.</p>
+      <p style="font-size: 0.95rem; margin-bottom: 14px;"><strong>3. Open-Source Knowledge Production</strong><br>Students contribute to open-source cultivation protocols and training curricula that benefit refugee and host communities. Their research outputs have real social impact — not just academic citations.</p>
+      <p style="font-size: 0.95rem; margin-bottom: 14px;"><strong>4. Interdisciplinary Learning</strong><br>The lab integrates mycology, entomology, agriculture, environmental science, and circular economy design. Students from biology, environmental science, agriculture, and engineering departments all find relevant research questions.</p>
+      <p style="font-size: 0.95rem; margin-bottom: 14px;"><strong>5. Context-Adapted Science</strong><br>Students learn how to conduct rigorous science with limited resources — repurposing local materials, building low-cost alternatives, and adapting protocols for tropical African conditions. This is innovation under constraint, a skill increasingly valued in global development.</p>
+      <p style="font-size: 0.95rem;"><strong>6. Thesis & Publication Opportunities</strong><br>Interns can develop research projects on species performance, substrate optimization, BSF bioconversion rates, contamination control, or circular economy integration — generating data suitable for undergraduate dissertations, master's theses, and peer-reviewed publications.</p>
+    </div>
+  </div>
+
+  <div class="objectives" style="margin-top: 32px;">
+    <h3 style="color: var(--dark-green); margin-bottom: 20px;">What Interns Learn</h3>
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+      <div style="padding: 12px; background: var(--light-green); border-radius: 8px;"><strong>🍄 Liquid Culture Preparation</strong><br>Nutrient solution formulation, sterilization, inoculation, and storage</div>
+      <div style="padding: 12px; background: var(--light-green); border-radius: 8px;"><strong>🧫 Sterile Transfer Technique</strong><br>Petri dish work, LC-to-LC transfer, grain-to-grain expansion under laminar flow</div>
+      <div style="padding: 12px; background: var(--light-green); border-radius: 8px;"><strong>🐛 BSF Lifecycle Management</strong><br>Egg collection, larval rearing, harvesting, and breeding optimization</div>
+      <div style="padding: 12px; background: var(--light-green); border-radius: 8px;"><strong>🔍 Quality Control & Contamination ID</strong><br>Screening cultures for mold, bacteria, and genetic degradation across generations</div>
+      <div style="padding: 12px; background: var(--light-green); border-radius: 8px;"><strong>📊 Research Documentation</strong><br>Batch logging, growth rate tracking, substrate efficiency measurement, data analysis</div>
+      <div style="padding: 12px; background: var(--light-green); border-radius: 8px;"><strong>♻️ Circular Economy Design</strong><br>Integrating mushroom and BSF systems for closed-loop waste-to-value conversion</div>
+    </div>
+  </div>
+
+  <div style="background: var(--dark-green); padding: 32px; border-radius: 12px; margin-top: 32px; text-align: center;">
+    <h3 style="color: var(--white); font-size: 1.2rem; margin-bottom: 12px;">Partner With Us</h3>
+    <p style="color: var(--white); opacity: 0.85; font-size: 0.95rem; max-width: 600px; margin: 0 auto 16px;">We welcome partnerships with universities, research institutions, and vocational training centres. Interns can spend 2-12 weeks at Wiseman Lab depending on their research objectives.</p>
+    <p style="color: var(--accent); font-weight: 600; font-size: 0.95rem;">Contact: info@rrfuganda.org · P.O. Box 1519, Kamwenge, Uganda</p>
+  </div>
+</section>
+
+<!-- OPEN SOURCE -->
+<section>
+  <div class="opensource">
+    <h2>Open-Source Knowledge</h2>
+    <p>All research findings, cultivation protocols, and technical guides produced by Wiseman Laboratory are published as open-source resources for refugee and host communities worldwide. Scientific knowledge should not be locked behind paywalls — especially for displaced people building solutions from the ground up.</p>
+    <div class="opensource-badges">
+      <span class="opensource-badge">Cultivation Guides</span>
+      <span class="opensource-badge">BSF Breeding Protocols</span>
+      <span class="opensource-badge">Infrastructure Designs</span>
+      <span class="opensource-badge">Training Curriculum</span>
+      <span class="opensource-badge">Research Data</span>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- IMPACT DASHBOARD -->
+<section id="impact">
+  <div class="section-tag">Our Impact in Numbers</div>
+  <div class="section-title">Real Results, Real Communities</div>
+  <p class="section-text">Over 11 years of refugee-led innovation in Rwamwanja Settlement. These numbers represent lives changed, ecosystems restored, and communities strengthened.</p>
+  <div class="impact-dashboard">
+    <div class="impact-stat"><span class="impact-icon">♻️</span><span class="impact-num">12,000+</span><span class="impact-label">Beneficiaries</span></div>
+    <div class="impact-stat"><span class="impact-icon">🌾</span><span class="impact-num">500+ kg</span><span class="impact-label">Waste Processed/Week</span></div>
+    <div class="impact-stat"><span class="impact-icon">📡</span><span class="impact-num">4,200+</span><span class="impact-label">Hectares Monitored</span></div>
+    <div class="impact-stat"><span class="impact-icon">👥</span><span class="impact-num">120+</span><span class="impact-label">Households Trained</span></div>
+    <div class="impact-stat"><span class="impact-icon">🏠</span><span class="impact-num">7</span><span class="impact-label">Refugee Settlements</span></div>
+    <div class="impact-stat"><span class="impact-icon">🐛</span><span class="impact-num">80,000+</span><span class="impact-label">Refugees Served</span></div>
+    <div class="impact-stat"><span class="impact-icon">📅</span><span class="impact-num">11+</span><span class="impact-label">Years of Service</span></div>
+    <div class="impact-stat"><span class="impact-icon">🏆</span><span class="impact-num">2</span><span class="impact-label">International Awards</span></div>
+  </div>
+</section>
+
+<!-- PHOTO GALLERY -->
+<section id="gallery">
+  <div class="section-tag">Visual Documentation</div>
+  <div class="section-title">Photo Gallery</div>
+  <p class="section-text">Real photos from the Wiseman Lab — mushroom cultivation, BSF breeding, lab equipment, and field operations inside Rwamwanja Refugee Settlement.</p>
+  <div class="gallery-grid">
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://base44.app/api/apps/6a6622ccc60b84318b61753d/files/mp/public/6a6622ccc60b84318b61753d/431023478_wiseman_lab_internship.jpg" alt="Lab work">
+      <div class="gallery-overlay">Spawn production training</div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://base44.app/api/apps/6a6622ccc60b84318b61753d/files/mp/public/6a6622ccc60b84318b61753d/e60291b01_lab_equipment.jpg" alt="Lab equipment">
+      <div class="gallery-overlay">Lab equipment and workbench</div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://base44.app/api/apps/6a6622ccc60b84318b61753d/files/mp/public/6a6622ccc60b84318b61753d/f2a91c301_bsf_facility.jpg" alt="BSF facility">
+      <div class="gallery-overlay">BSF Innovation Centre</div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://base44.app/api/apps/6a6622ccc60b84318b61753d/files/mp/public/6a6622ccc60b84318b61753d/a1b3d4c50_culture_bottles.jpg" alt="Culture storage">
+      <div class="gallery-overlay">Culture storage shelving</div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://base44.app/api/apps/6a6622ccc60b84318b61753d/files/mp/public/6a6622ccc60b84318b61753d/b5c6e7d60_impulse_sealer.jpg" alt="Impulse sealer">
+      <div class="gallery-overlay">Impulse sealer station</div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://base44.app/api/apps/6a6622ccc60b84318b61753d/files/mp/public/6a6622ccc60b84318b61753d/c7d8e9f70_grain_prep.jpg" alt="Grain preparation">
+      <div class="gallery-overlay">Grain substrate preparation</div>
+    </div>
+  </div>
+  <div class="gallery-lightbox" id="lightbox" onclick="closeLightbox()">
+    <img src="" id="lightbox-img" alt="Enlarged photo">
+  </div>
+</section>
+
+<!-- TRAINING BOOKING -->
+<section id="training">
+  <div class="section-tag">Capacity Building</div>
+  <div class="section-title">Book a Training Session</div>
+  <p class="section-text">Wiseman Laboratory offers hands-on training in mushroom cultivation, BSF farming, and circular economy design. Trainings are delivered at our facility in Rwamwanja Refugee Settlement or online via Zoom.</p>
+  <div class="training-options">
+    <div class="training-card">
+      <div class="training-body">
+        <h4>🍄 Mushroom Cultivation</h4>
+        <div class="training-duration">3-Day Intensive</div>
+        <p>Liquid culture preparation, sterile technique, grain spawn production, substrate formulation, fruiting chamber setup, and harvest.</p>
+        <div class="training-price">Free <span>for refugee community</span></div>
+      </div>
+    </div>
+    <div class="training-card">
+      <div class="training-body">
+        <h4>🐛 BSF Farming</h4>
+        <div class="training-duration">2-Day Workshop</div>
+        <p>Black Soldier Fly breeding cycle, waste bioconversion, larvae harvesting, frass fertilizer production, and facility design.</p>
+        <div class="training-price">Free <span>for refugee community</span></div>
+      </div>
+    </div>
+    <div class="training-card">
+      <div class="training-body">
+        <h4>♻️ Circular Economy Design</h4>
+        <div class="training-duration">5-Day Course</div>
+        <p>Integrated waste-to-value systems combining mushroom + BSF + composting. Site assessment, system design, and community implementation.</p>
+        <div class="training-price">$200 <span>/ external orgs</span></div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="booking-form">
+    <h3 style="color: var(--dark-green); margin-bottom: 20px;">Request a Training Session</h3>
+    <form id="bookingForm">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="bk-name" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="bk-email" placeholder="Your email" required>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div class="form-group">
+          <label>Phone (optional)</label>
+          <input type="text" id="bk-phone" placeholder="+256...">
+        </div>
+        <div class="form-group">
+          <label>Training Program</label>
+          <select id="bk-program">
+            <option value="">Select a program</option>
+            <option value="mushroom">Mushroom Cultivation (3-Day)</option>
+            <option value="bsf">BSF Farming (2-Day)</option>
+            <option value="circular">Circular Economy Design (5-Day)</option>
+            <option value="custom">Custom / Group Training</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Preferred Date & Message</label>
+        <textarea id="bk-message" placeholder="Tell us your preferred dates, group size, and any specific needs..."></textarea>
+      </div>
+      <button type="submit" class="btn" style="padding: 14px 32px; background: var(--accent); color: var(--dark-green); border: none; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer;">Submit Booking Request</button>
+      <div class="booking-msg" id="bk-msg"></div>
+    </form>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section id="donate">
+  <div class="donate-section">
+    <h2>Support Our Work</h2>
+    <p>Your contribution directly supports refugee-led scientific innovation, training programs, and community livelihoods in Rwamwanja Refugee Settlement.</p>
+    <div class="donate-amounts">
+      <div class="donate-amount" onclick="location.href='mailto:info@rrfuganda.org?subject=Donation $25'">$25</div>
+      <div class="donate-amount" onclick="location.href='mailto:info@rrfuganda.org?subject=Donation $50'">$50</div>
+      <div class="donate-amount" onclick="location.href='mailto:info@rrfuganda.org?subject=Donation $100'">$100</div>
+      <div class="donate-amount" onclick="location.href='mailto:info@rrfuganda.org?subject=Donation $500'">$500</div>
+      <div class="donate-amount" onclick="location.href='mailto:info@rrfuganda.org?subject=Custom Donation'">Custom</div>
+    </div>
+    <a href="mailto:info@rrfuganda.org?subject=Donation to Wiseman Lab" class="donate-btn">Donate Now</a>
+    <div class="donate-methods">
+      <div class="donate-method">💳 Bank Transfer</div>
+      <div class="donate-method">📱 Mobile Money (MTN/Airtel)</div>
+      <div class="donate-method">🌍 International Wire</div>
+    </div>
+    <p style="color: rgba(255,255,255,0.6); font-size: 0.8rem; margin-top: 20px;">Rwamwanja Rural Foundation is a registered NGO (NGO Bureau: REGR164505924NB). All donations support refugee community programs.</p>
+  </div>
+</section>
+
+<!-- RESEARCH BLOG -->
+<section id="blog">
+  <div class="section-tag">Latest Updates</div>
+  <div class="section-title">Research & Field Blog</div>
+  <p class="section-text">Updates from the lab — production data, research findings, community stories, and project milestones.</p>
+  <div class="blog-grid">
+    <div class="blog-card">
+      <div class="blog-date">Aug 2026</div>
+      <div class="blog-card-body">
+        <h4>BSF Production Scaling to 1 Ton/Month</h4>
+        <p>Our expansion plan is underway — 7 breeding nets, 200 rearing bins, and a solar drying system. Here's our progress and what we've learned so far.</p>
+        <div class="blog-meta">BSF · Circular Economy · 3 min read</div>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-date">Jul 2026</div>
+      <div class="blog-card-body">
+        <h4>GeoAI Platform Reaches 4,200 Hectares</h4>
+        <p>Our environmental intelligence platform now monitors over 4,200 hectares with 13 IoT soil sensors. Real-time data is helping farmers make better decisions.</p>
+        <div class="blog-meta">GeoAI · Technology · 4 min read</div>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-date">Jul 2026</div>
+      <div class="blog-card-body">
+        <h4>Mushroom Training: 120+ Households</h4>
+        <p>We've now trained over 120 households in mushroom cultivation. Here's how it's creating new income streams for refugee women in Rwamwanja.</p>
+        <div class="blog-meta">Mushroom · Community · 3 min read</div>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-date">Jun 2026</div>
+      <div class="blog-card-body">
+        <h4>AI Plant Doctor in Kinyarwanda & Swahili</h4>
+        <p>Our GeoAI platform now includes an AI-powered plant disease diagnostic tool that works in local languages. Farmers can identify crop issues instantly.</p>
+        <div class="blog-meta">GeoAI · Innovation · 2 min read</div>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-date">May 2026</div>
+      <div class="blog-card-body">
+        <h4>Liquid Culture: Honey vs Corn Syrup Results</h4>
+        <p>After 6 months of testing, here's our data on honey-based vs Karo corn syrup liquid culture for oyster mushroom spawn. Spoiler: both work well.</p>
+        <div class="blog-meta">Mushroom · Research · 5 min read</div>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-date">Apr 2026</div>
+      <div class="blog-card-body">
+        <h4>Winning the 2024 Webby Award</h4>
+        <p>How RRF's GeoAI platform won a Webby Award and what it means for refugee-led technology innovation globally.</p>
+        <div class="blog-meta">Awards · Story · 3 min read</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNER LOGOS -->
+<section>
+  <div class="section-tag">Our Network</div>
+  <div class="section-title">Partners & Supporters</div>
+  <p class="section-text">We work with organizations that believe in refugee-led innovation and community-driven solutions.</p>
+  <div class="partners-grid">
+    <div class="partner-logo"><div class="partner-name">Cohere</div><div class="partner-role">AI / Technology</div></div>
+    <div class="partner-logo"><div class="partner-name">IKEA Foundation</div><div class="partner-role">Via Cohere</div></div>
+    <div class="partner-logo"><div class="partner-name">Finn Church Aid</div><div class="partner-role">Capacity Building</div></div>
+    <div class="partner-logo"><div class="partner-name">Nsamizi Training</div><div class="partner-role">Waste Management</div></div>
+    <div class="partner-logo"><div class="partner-name">Permaculture Education Institute</div><div class="partner-role">Training</div></div>
+    <div class="partner-logo"><div class="partner-name">Lush Spring Prize</div><div class="partner-role">Award Partner</div></div>
+    <div class="partner-logo"><div class="partner-name">Re-Alliance</div><div class="partner-role">Advocacy Network</div></div>
+    <div class="partner-logo"><div class="partner-name">Regenerosity</div><div class="partner-role">Advocacy Network</div></div>
+    <div class="partner-logo"><div class="partner-name">African Rising Initiative</div><div class="partner-role">Advocacy Network</div></div>
+    <div class="partner-logo"><div class="partner-name">PREVENT Waste Alliance</div><div class="partner-role">Circular Economy</div></div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-tag">The People</div>
+  <div class="section-title">Our Team</div>
+  <p class="section-text">Refugee-led, community-rooted. The people behind Wiseman Laboratory.</p>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar">👨🏾</div>
+      <h4>Bemeriki Bisimwa Dusabe</h4>
+      <div class="team-role">Founder & Lab Director</div>
+      <p>Refugee, permaculture educator, social entrepreneur. Founded RRF in 2013. 2023 Lush Spring Prize & 2024 Webby Award recipient. Leading RRF's vision for refugee-led science.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">👨🏾‍💼</div>
+      <h4>Bigenimana Vianey</h4>
+      <div class="team-role">BSF Centre Custodian</div>
+      <p>Manages day-to-day operations at the BSF Innovation Centre. Responsible for breeding cycles, waste collection, and facility maintenance.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">👩🏾</div>
+      <h4>Community Team</h4>
+      <div class="team-role">Field Trainers & Technicians</div>
+      <p>Refugee and host community members trained in mushroom cultivation, BSF farming, and GeoAI sensor deployment. The backbone of our field operations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DOCUMENT LIBRARY -->
+<section id="docs">
+  <div class="section-tag">Resources</div>
+  <div class="section-title">Document Library</div>
+  <p class="section-text">Download our concept notes, training manuals, and technical documentation. All resources are open-source for refugee and host communities.</p>
+  <div class="doc-grid">
+    <div class="doc-item">
+      <div class="doc-icon">📋</div>
+      <div class="doc-info"><h4>Waste No Waste Want — Concept Note</h4><p>11-stage waste-to-value circular economy model</p></div>
+      <a href="mailto:info@rrfuganda.org?subject=Request: Waste No Waste Want Concept Note" class="doc-download">Request</a>
+    </div>
+    <div class="doc-item">
+      <div class="doc-icon">📈</div>
+      <div class="doc-info"><h4>BSF Expansion Plan — 1 Ton/Month</h4><p>Technical blueprint for scaling BSF production</p></div>
+      <a href="mailto:info@rrfuganda.org?subject=Request: BSF Expansion Plan" class="doc-download">Request</a>
+    </div>
+    <div class="doc-item">
+      <div class="doc-icon">🍄</div>
+      <div class="doc-info"><h4>Mushroom Cultivation Manual</h4><p>Step-by-step guide for refugee context</p></div>
+      <a href="mailto:info@rrfuganda.org?subject=Request: Mushroom Cultivation Manual" class="doc-download">Request</a>
+    </div>
+    <div class="doc-item">
+      <div class="doc-icon">🌍</div>
+      <div class="doc-info"><h4>GeoAI Platform Overview</h4><p>Environmental intelligence platform documentation</p></div>
+      <a href="mailto:info@rrfuganda.org?subject=Request: GeoAI Platform Overview" class="doc-download">Request</a>
+    </div>
+    <div class="doc-item">
+      <div class="doc-icon">🎓</div>
+      <div class="doc-info"><h4>Training Curriculum</h4><p>BSF, mushroom, and circular economy modules</p></div>
+      <a href="mailto:info@rrfuganda.org?subject=Request: Training Curriculum" class="doc-download">Request</a>
+    </div>
+    <div class="doc-item">
+      <div class="doc-icon">📊</div>
+      <div class="doc-info"><h4>Impact Report 2024</h4><p>12,000+ beneficiaries across 7 settlements</p></div>
+      <a href="mailto:info@rrfuganda.org?subject=Request: Impact Report 2024" class="doc-download">Request</a>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter" class="newsletter">
+  <h2>Stay Updated from the <span>Lab</span></h2>
+  <p>Get monthly updates on our research, BSF breeding, mushroom cultivation, and community impact — straight from Rwamwanja Refugee Settlement.</p>
+  <form class="newsletter-form" id="newsletterForm">
+    <div class="form-row">
+      <input type="text" id="nl-name" placeholder="Your name (optional)">
+    </div>
+    <div class="form-row">
+      <input type="email" id="nl-email" placeholder="Your email address" required>
+      <button type="submit" id="nl-btn">Subscribe</button>
+    </div>
+    <div class="newsletter-msg" id="nl-msg"></div>
+  </form>
+  <div class="newsletter-whatsapp">
+    <a href="#" id="wa-link">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Or join our WhatsApp update group
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <h2>Get in Touch</h2>
+  <p>Wiseman Laboratory</p>
+  <p>Rwamwanja Rural Foundation (RRF)</p>
+  <p>P.O. Box 1519, Kamwenge District, Uganda</p>
+  <p>Email: info@rrfuganda.org</p>
+  <p>Website: rrfuganda.org</p>
+  <p>GEO AI Platform: gis.rrfuganda.org</p>
+  
+  <div class="contact-form">
+    <h3 style="color: var(--dark-green); margin-bottom: 20px;">Send Us a Message</h3>
+    <form id="contactForm">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="ct-name" placeholder="Your name" required>
+      </div>
+      <div class="form-group">
+        <label>Your Email</label>
+        <input type="email" id="ct-email" placeholder="Your email" required>
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <input type="text" id="ct-subject" placeholder="What is this about?" required>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea id="ct-message" placeholder="Write your message..." required></textarea>
+      </div>
+      <button type="submit" class="btn" style="padding: 14px 32px; background: var(--accent); color: var(--dark-green); border: none; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer;">Send Message</button>
+      <div class="contact-msg" id="ct-msg"></div>
+    </form>
+  </div>
+  
+  <p class="tagline">Built by refugees, for refugees. Science in service of community.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Wiseman Laboratory (Wey) — Rwamwanja Rural Foundation</p>
+  <p class="footer-tag">Science in Service of Community</p>
+</footer>
+
+
+<script>
+document.getElementById('newsletterForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('nl-btn');
+  const msg = document.getElementById('nl-msg');
+  const email = document.getElementById('nl-email').value;
+  const name = document.getElementById('nl-name').value;
+  
+  btn.disabled = true;
+  btn.textContent = 'Subscribing...';
+  msg.className = 'newsletter-msg';
+  
+  try {
+    // Try the PHP/MySQL backend first
+    const response = await fetch('subscribe.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, name, source: 'wiseman_lab_homepage' })
+    });
+    const data = await response.json();
+    
+    if (data.success) {
+      msg.className = 'newsletter-msg success';
+      msg.textContent = '✓ ' + data.message;
+      document.getElementById('newsletterForm').reset();
+    } else {
+      msg.className = 'newsletter-msg error';
+      msg.textContent = data.error || 'Something went wrong. Please try again.';
+    }
+  } catch (err) {
+    // Fallback: try Base44 backend if PHP is not available
+    try {
+      const fallback = await fetch('https://base44.app/api/apps/6a6622ccc60b84318b61753d/functions/newsletterSignup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, name, source: 'wiseman_lab_homepage' })
+      });
+      const fbData = await fallback.json();
+      if (fbData.success) {
+        msg.className = 'newsletter-msg success';
+        msg.textContent = '✓ ' + fbData.message;
+        document.getElementById('newsletterForm').reset();
+      } else {
+        msg.className = 'newsletter-msg error';
+        msg.textContent = 'Subscription failed. Please email us at info@rrfuganda.org';
+      }
+    } catch (err2) {
+      msg.className = 'newsletter-msg error';
+      msg.textContent = 'Network error. Please try again or email info@rrfuganda.org';
+    }
+  }
+  
+  btn.disabled = false;
+  btn.textContent = 'Subscribe';
+});
+</script>
+
+
+<script>
+// ====== LANGUAGE TOGGLE ======
+// ====== WISEMAN LAB TRANSLATION SYSTEM ======
+// Uses DOM text node replacement — no data-i18n attributes needed
+const i18n = {
+  kin: {
+    // Nav
+    "About": "Ibyerekeye", "Mushroom": "Petero", "BSF": "BSF",
+    "Circular Economy": "Ubukungu Bw'izunguruka", "Food Processing": "Guhindura Ibiribwa",
+    "Our Lab": "Iboro Ryacu", "Impact": "Ibyakozwe", "Gallery": "Amafoto",
+    "Training": "Amahugurwa", "Blog": "Inkuru", "Team": "Timu",
+    "Library": "Incamake", "Donate": "Tanga", "Newsletter": "Iterura",
+    "Contact": "Twandikire", "EN": "EN", "KIN": "KIN", "SW": "SW",
+    // Hero
+    "Science in Service": "Ubuhanga mu Gufasha",
+    "of Community": "Abaturage",
+    "Explore Our Research": "Shakisha Ubushakashatsi Bwacu",
+    // About
+    "Who We Are": "Twa Hakiye",
+    "Wiseman Laboratory (Wey)": "Wiseman Iboro (Wey)",
+    "Mission": "Intego", "Vision": "Icyerekezo", "Objectives": "Intego Ngomba",
+    "Our 11 Research Objectives": "Intego Zacu 11 Z'Ubushakashatsi",
+    // Mushroom section
+    "Research Area 1": "Ishami rya 1", "Mushroom Research": "Ubushakashatsi bwa Petero",
+    "Spawn Production Methods": "Uburyo bwo Guhanga Petero",
+    "Method 1": "Uburyo 1", "Method 2": "Uburyo 2", "Method 3": "Uburyo 3",
+    "Liquid Culture (LC)": "Ingereke (LC)", "LC-to-LC Transfer": "Kohereza LC-LC",
+    "Grain-to-Grain (G2G)": "Ibigori-Ibigori (G2G)",
+    "Mushroom Species We Study": "Ubwoko bwa Petero Twiga",
+    "Oyster Mushrooms": "Petero y'Oyster", "Paddy Straw": "Petero y'Umwumba",
+    "Reishi": "Reishi", "Lion's Mane": "Lion's Mane", "Turkey Tail": "Turkey Tail", "Shiitake": "Shiitake",
+    // BSF section
+    "Research Area 2": "Ishami rya 2",
+    "Black Soldier Fly Breeding Research": "Ubushakashatsi bwo Guhinga Ingerekwa z'Iside",
+    "Protein Feed": "Ifunguro rya Protheyine",
+    "BSF Protein Larvae": "Ingerekwa z'Iside zifite Protheyine",
+    "Organic Fertilizer": "Ifumbire K'ibidukikije",
+    "Frass (Organic Fertilizer)": "Frass (Ifumbire y'Ibidukikije)",
+    "BSF Life Cycle — 6 Stages": "Uruzinduko rwa BSF — Intera 6",
+    "Egg": "Agi", "Neonate": "Nyurabyeyi", "Larva": "Ingerekwa",
+    "Pre-Pupa": "Hafi Pupa", "Pupa": "Pupa", "Adult": "Mukuze",
+    "Breeding Optimization Research": "Ubushakashatsi bwo Kunoza Guhinga",
+    "Mating Success": "Gukorana neza", "Egg Production": "Gukora Amagi",
+    "Genomic Research": "Ubushakashatsi bwa Jenome",
+    // Circular economy
+    "Integration": "Guhuza",
+    "Integrated Circular Economy Model": "Urugero rw'Ubukungu Bw'izunguruka",
+    // Lab
+    "Infrastructure": "Ibikoresho by'ibiro",
+    "Our Laboratory": "Iboro Ryacu",
+    "Key Equipment Inventory": "Ibikoresho By'ingenzi",
+    "Planned Expansion": "Iyagura riyegerejwe",
+    // Food processing
+    "Research Area 3": "Ishami rya 3",
+    "Food Processing & Preservation Research": "Ubushakashatsi bwo Guhindura no Kubika Ibiribwa",
+    // Impact
+    "Our Impact in Numbers": "Ibyakozwe ku Mibare",
+    "Real Results, Real Communities": "Ibyifuzo By'ukuri, Abaturage B'ukuri",
+    "Beneficiaries": "Ababoneze", "Waste Processed/Week": "Imyanda Yakoze/Bakurikij",
+    "Hectares Monitored": "Hektare Zikurikiranwe", "Households Trained": "Imiryango Yahugariwe",
+    "Refugee Settlements": "Imibafu y'Abahungiye", "Refugees Served": "Abahungiye Bafashwe",
+    "Years of Service": "Imyaka y'umurimo", "International Awards": "Ibihembo Mpuzamahanga",
+    // Gallery
+    "Visual Documentation": "Inyandiko z'amafoto", "Photo Gallery": "Icyeremo cy'amafoto",
+    "Spawn production training": "Amahugurwa yo guhanga petero",
+    "Lab equipment and workbench": "Ibikoresho by'iboro n'imeza",
+    "BSF Innovation Centre": "Ishami rya BSF",
+    "Culture storage shelving": "Ibikoresho byo kubika",
+    "Impulse sealer station": "Ibitugu byo gufungura",
+    "Grain substrate preparation": "Ugutegura k'ibigori",
+    // Training
+    "Capacity Building": "Gufasha Abakora",
+    "Book a Training Session": "Andika Icyifuzo cy'Amahugurwa",
+    "Mushroom Cultivation": "Guhinga Petero",
+    "3-Day Intensive": "Iminsi 3 Ikoze", "2-Day Workshop": "Iminsi 2 y'umuryango",
+    "5-Day Course": "Iminsi 5", "Free": "K'ubusa",
+    "for refugee community": "k'abaturage bahungiye",
+    "/ external orgs": "/ amashirahamwe",
+    "Request a Training Session": "Saba Icyifuzo cy'Amahugurwa",
+    "Full Name": "Amazina Yose", "Email": "Imeyili",
+    "Phone (optional)": "Telefoni (by'amahitamo)",
+    "Training Program": "Porogaramu y'Amahugurwa",
+    "Select a program": "Hitamo porogaramu",
+    "Mushroom Cultivation (3-Day)": "Guhinga Petero (Iminsi 3)",
+    "BSF Farming (2-Day)": "Ingerekwa z'Iside (Iminsi 2)",
+    "Circular Economy Design (5-Day)": "Ubukungu Bw'izunguruka (Iminsi 5)",
+    "Custom / Group Training": "Amahugurwa y'Ihudiye",
+    "Preferred Date & Message": "Itariki n'Ubutumwa",
+    "Submit Booking Request": "Ohereza Icyifuzo",
+    // Donate
+    "Support Our Work": "Tanga Ufasha",
+    "Custom": "Mugera", "Donate Now": "Tanga None",
+    "Bank Transfer": "Kohereza ku Banki", "Mobile Money": "Mobile Money",
+    "International Wire": "Kohereza Mahanga",
+    // Blog
+    "Latest Updates": "Amakuru Mashya",
+    "Research & Field Blog": "Ubushakashatsi n'Inkuru z'Ishuri",
+    // Team
+    "The People": "Abantu", "Our Team": "Timu Yacu",
+    "Founder & Lab Director": "Uwashinze & Umuyobozi w'Iboro",
+    "BSF Centre Custodian": "Umurinzi wa BSF",
+    "Field Trainers & Technicians": "Abahuguzi n'Abahanga",
+    // Docs
+    "Resources": "Incamake", "Document Library": "Inyandiko Zacu",
+    "Request": "Saba",
+    // Open source
+    "Open-Source Knowledge": "Ubumenyi Buri ku Buryo Bukwiriye",
+    "Cultivation Guides": "Uburyo bwa Guhinga",
+    "BSF Protocols": "Uburyo bwa BSF",
+    "Infrastructure Designs": "Ibijanye n'ibikoresho",
+    "Training Curriculum": "Amahugurwa",
+    "Research Data": "Ibyifuzo",
+    // Newsletter
+    "Stay Updated from the": "Banza Menya kuva mu",
+    "Lab": "Iboro", "Subscribe": "Andikisha",
+    "Or join our WhatsApp update group": "Cyangwa injira mu itsinda ry'amakuru rya WhatsApp",
+    // Contact
+    "Get in Touch": "Vugana Natwe",
+    "Wiseman Laboratory": "Wiseman Iboro",
+    "Send Us a Message": "Ohereza Ubutumwa",
+    "Your Name": "Amazina Yawe", "Your Email": "Imeyili Yawe",
+    "Subject": "Umutwe", "Message": "Ubutumwa",
+    "Send Message": "Ohereza",
+    "Built by refugees, for refugees. Science in service of community.": "Byubatswe n'abahungiye, k'abahungiye. Ubuhanga mu gufasha abaturage.",
+    // Footer
+    "RRF is a registered NGO (NGO Bureau: REGR164505924NB)": "RRF ni ikigo cyemewe (NGO Bureau: REGR164505924NB)",
+    // Internship
+    "Academic Partnership": "Ubufatanyabikorwa bwa Kaminuza",
+    "Internship & Academic Training": "Amahugurwa y'Ibikorwa n'Amashuri",
+    // Food processing details
+    "Solar Food Dryer — Field Testing": "Kukanya Ibiribwa ku Zuba — Ibyifuzo",
+    // Additional
+    "Science in Service of Community": "Ubuhanga mu Gufasha Abaturage",
+    "Bemeriki Bisimwa Dusabe": "Bemeriki Bisimwa Dusabe",
+    "Bigenimana Vianey": "Bigenimana Vianey",
+    "Community Team": "Timu y'Abaturage",
+    "Rwamwanja Rural Foundation (RRF)": "Rwamwanja Rural Foundation (RRF)"
+  },
+  sw: {
+    // Nav
+    "About": "Kuhusu", "Mushroom": "Uyoga", "BSF": "BSF",
+    "Circular Economy": "Uchumi wa Mzunguko", "Food Processing": "Usindikaji wa Chakula",
+    "Our Lab": "Maabara Yetu", "Impact": "Athari", "Gallery": "Picha",
+    "Training": "Mafunzo", "Blog": "Habari", "Team": "Timu",
+    "Library": "Maktaba", "Donate": "Changia", "Newsletter": "Barua",
+    "Contact": "Wasiliana", "EN": "EN", "KIN": "KIN", "SW": "SW",
+    // Hero
+    "Science in Service": "Sayansi kwa Ajili",
+    "of Community": "ya Jamii",
+    "Explore Our Research": "Chunguza Utafiti Wetu",
+    // About
+    "Who We Are": "Tuko Nani",
+    "Wiseman Laboratory (Wey)": "Maabara ya Wiseman (Wey)",
+    "Mission": "Dhamira", "Vision": "Dira", "Objectives": "Malengo",
+    "Our 11 Research Objectives": "Malengo Yetu 11 ya Utafiti",
+    // Mushroom
+    "Research Area 1": "Eneo la Utafiti 1", "Mushroom Research": "Utafiti wa Uyoga",
+    "Spawn Production Methods": "Mbinu za Uzalishaji wa Uyoga",
+    "Method 1": "Mbinu 1", "Method 2": "Mbinu 2", "Method 3": "Mbinu 3",
+    "Liquid Culture (LC)": "Utamaduni wa Kiowevu (LC)",
+    "LC-to-LC Transfer": "Uhamishaji LC-LC",
+    "Grain-to-Grain (G2G)": "Nafaka-Nafaka (G2G)",
+    "Mushroom Species We Study": "Aina za Uyoga Tunazosoma",
+    "Oyster Mushrooms": "Uyoga wa Oyster", "Paddy Straw": "Uyoga wa Paddy",
+    "Reishi": "Reishi", "Lion's Mane": "Lion's Mane", "Turkey Tail": "Turkey Tail", "Shiitake": "Shiitake",
+    // BSF
+    "Research Area 2": "Eneo la Utafiti 2",
+    "Black Soldier Fly Breeding Research": "Utafiti wa Ufugaji wa Ngeze za Usafiri",
+    "Protein Feed": "Chakula cha Protini",
+    "BSF Protein Larvae": "Viwavi wa BSF wenye Protini",
+    "Organic Fertilizer": "Mbolea ya Kiasili",
+    "Frass (Organic Fertilizer)": "Frass (Mbolea ya Kiasili)",
+    "BSF Life Cycle — 6 Stages": "Mzunguko wa BSF — Hatua 6",
+    "Egg": "Yai", "Neonate": "Mtoto Mpya", "Larva": "Kiwavi",
+    "Pre-Pupa": "Kabla ya Pupa", "Pupa": "Pupa", "Adult": "Mtu mzima",
+    "Breeding Optimization Research": "Utafiti wa Kuboresha Ufugaji",
+    "Mating Success": "Mafanikio ya Uzazi", "Egg Production": "Uzalishaji wa Mayai",
+    "Genomic Research": "Utafiti wa Genomu",
+    // Circular
+    "Integration": "Muunganisho",
+    "Integrated Circular Economy Model": "Mfumo wa Uchumi wa Mzunguko uliojumuishwa",
+    // Lab
+    "Infrastructure": "Miundombinu",
+    "Our Laboratory": "Maabara Yetu",
+    "Key Equipment Inventory": "Orodha ya Vifaa Muhimu",
+    "Planned Expansion": "Upango wa Upanuzi",
+    // Food processing
+    "Research Area 3": "Eneo la Utafiti 3",
+    "Food Processing & Preservation Research": "Utafiti wa Usindikaji na Uhifadhi wa Chakula",
+    // Impact
+    "Our Impact in Numbers": "Athari Yetu kwa Namba",
+    "Real Results, Real Communities": "Matokeo Halisi, Jamii Halisi",
+    "Beneficiaries": "Wananufaika", "Waste Processed/Week": "Takataka Kusindikwa/Wiki",
+    "Hectares Monitored": "Eka Zinazofuatiliwa", "Households Trained": "Familia Zilizofunzwa",
+    "Refugee Settlements": "Kambi za Wakimbizi", "Refugees Served": "Wakimbizi Waliohudumiwa",
+    "Years of Service": "Miaka ya Huduma", "International Awards": "Tuzo za Kimataifa",
+    // Gallery
+    "Visual Documentation": "Nyaraka za Picha", "Photo Gallery": "Nyumba ya Picha",
+    "Spawn production training": "Mafunzo ya uzalishaji wa uyoga",
+    "Lab equipment and workbench": "Vifaa vya maabara na meza",
+    "BSF Innovation Centre": "Kituo cha BSF",
+    "Culture storage shelving": "Hifadhi ya utamaduni",
+    "Impulse sealer station": "Kituo cha kufunga",
+    "Grain substrate preparation": "Maandalizi ya nafaka",
+    // Training
+    "Capacity Building": "Kujenga Uwezo",
+    "Book a Training Session": "Weka Nafasi ya Mafunzo",
+    "Mushroom Cultivation": "Utengenezaji wa Uyoga",
+    "3-Day Intensive": "Siku 3 za Kina", "2-Day Workshop": "Warsha ya Siku 2",
+    "5-Day Course": "Kozi ya Siku 5", "Free": "Bure",
+    "for refugee community": "kwa jamii ya wakimbizi",
+    "/ external orgs": "/ mashirika ya nje",
+    "Request a Training Session": "Omba Nafasi ya Mafunzo",
+    "Full Name": "Jina Kamili", "Email": "Barua pepe",
+    "Phone (optional)": "Simu (hiari)",
+    "Training Program": "Programu ya Mafunzo",
+    "Select a program": "Chagua programu",
+    "Mushroom Cultivation (3-Day)": "Utengenezaji wa Uyoga (Siku 3)",
+    "BSF Farming (2-Day)": "Ufugaji wa BSF (Siku 2)",
+    "Circular Economy Design (5-Day)": "Ubunifu wa Uchumi wa Mzunguko (Siku 5)",
+    "Custom / Group Training": "Mafunzo Maalum / Kikundi",
+    "Preferred Date & Message": "Tarehe na Ujumbe",
+    "Submit Booking Request": "Tuma Ombi la Mafunzo",
+    // Donate
+    "Support Our Work": "Tuunge Mkono",
+    "Custom": "Maalum", "Donate Now": "Changia Sasa",
+    "Bank Transfer": "Hamisha ya Benki", "Mobile Money": "Mobile Money",
+    "International Wire": "Mtumaji wa Kimataifa",
+    // Blog
+    "Latest Updates": "Habari Mpya",
+    "Research & Field Blog": "Utafiti na Habari za Shambani",
+    // Team
+    "The People": "Watu", "Our Team": "Timu Yetu",
+    "Founder & Lab Director": "Mwanzilishi & Mkurugenzi wa Maabara",
+    "BSF Centre Custodian": "Mlinzi wa Kituo cha BSF",
+    "Field Trainers & Technicians": "Wakufunzi na Wateknisia",
+    // Docs
+    "Resources": "Rasilimali", "Document Library": "Maktaba ya Nyaraka",
+    "Request": "Omba",
+    // Open source
+    "Open-Source Knowledge": "Elimu ya Chanzo Wazi",
+    "Cultivation Guides": "Mwongozo wa Utengenezaji",
+    "BSF Protocols": "Itifaki za BSF", "Infrastructure Designs": "Miundo ya Miundombinu",
+    "Training Curriculum": "Mtaala wa Mafunzo", "Research Data": "Data ya Utafiti",
+    // Newsletter
+    "Stay Updated from the": "Pata Habari kutoka",
+    "Lab": "Maabarani", "Subscribe": "Jisajili",
+    "Or join our WhatsApp update group": "Au jiunge na kikundi cha WhatsApp cha habari",
+    // Contact
+    "Get in Touch": "Wasiliana Nasi",
+    "Wiseman Laboratory": "Maabara ya Wiseman",
+    "Send Us a Message": "Tutumie Ujumbe",
+    "Your Name": "Jina Lako", "Your Email": "Barua Pepe Yako",
+    "Subject": "Mada", "Message": "Ujumbe",
+    "Send Message": "Tuma Ujumbe",
+    "Built by refugees, for refugees. Science in service of community.": "Iliyojengwa na wakimbizi, kwa wakimbizi. Sayansi kwa ajili ya jamii.",
+    // Footer
+    "RRF is a registered NGO (NGO Bureau: REGR164505924NB)": "RRF ni shirika lililosajiliwa (NGO Bureau: REGR164505924NB)",
+    // Internship
+    "Academic Partnership": "Ushirikiano wa Kitaaluma",
+    "Internship & Academic Training": "Mafunzo ya Kitaaluma na Kiakademia",
+    // Food processing
+    "Solar Food Dryer — Field Testing": "Mkakaa wa Chakula wa Jua — Majaribio",
+    // Additional
+    "Science in Service of Community": "Sayansi kwa Ajili ya Jamii",
+    "Bemeriki Bisimwa Dusabe": "Bemeriki Bisimwa Dusabe",
+    "Bigenimana Vianey": "Bigenimana Vianey",
+    "Community Team": "Timu ya Jamii",
+    "Rwamwanja Rural Foundation (RRF)": "Rwamwanja Rural Foundation (RRF)"
+  }
+};
+
+// ====== DOM TEXT REPLACEMENT ENGINE ======
+var originalTexts = new Map();
+var originalPlaceholders = new Map();
+var currentLang = 'en';
+
+// Store all text nodes on page load
+function storeTexts() {
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+  var node;
+  while (node = walker.nextNode()) {
+    var text = node.textContent.trim();
+    if (text.length >= 2 && node.parentElement) {
+      var tag = node.parentElement.tagName;
+      if (tag !== 'SCRIPT' && tag !== 'STYLE' && tag !== 'NOSCRIPT') {
+        originalTexts.set(node, node.textContent);
+      }
+    }
+  }
+  // Store placeholders
+  document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(function(el) {
+    originalPlaceholders.set(el, el.placeholder);
+  });
+}
+
+function setLang(lang, btn) {
+  if (!btn) {
+    btn = document.querySelector('.lang-btn[data-lang="' + lang + '"]');
+  }
+  document.querySelectorAll('.lang-btn').forEach(function(b) { b.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+  currentLang = lang;
+  
+  if (lang === 'en') {
+    originalTexts.forEach(function(text, node) {
+      if (node) node.textContent = text;
+    });
+    originalPlaceholders.forEach(function(ph, el) {
+      if (el) el.placeholder = ph;
+    });
+  } else {
+    var map = i18n[lang];
+    if (!map) return;
+    originalTexts.forEach(function(origText, node) {
+      if (!node) return;
+      var key = origText.trim();
+      if (map[key]) {
+        node.textContent = map[key];
+      }
+    });
+    // Translate placeholders
+    var phMap = {
+      kin: {
+        "Your name": "Amazina yawe", "Your email": "Imeyili yawe",
+        "Your name (optional)": "Amazina yawe (by'amahitamo)", "Your email address": "Imeyili yawe",
+        "Preferred dates, group size, specific needs...": "Itariki z'amahitamo, iby'umuryango, ibikenewe...",
+        "What is this about?": "Ni ikihe kibazo?", "Write your message...": "Andika utumwa...",
+        "+256...": "+256..."
+      },
+      sw: {
+        "Your name": "Jina lako", "Your email": "Barua pepe yako",
+        "Your name (optional)": "Jina lako (hiari)", "Your email address": "Anwani ya barua pepe",
+        "Preferred dates, group size, specific needs...": "Tarehe unazopendelea, ukubwa wa kikundi, mahitaji maalum...",
+        "What is this about?": "Kuhusu nini?", "Write your message...": "Andika ujumbe wako...",
+        "+256...": "+256..."
+      }
+    };
+    var phTranslations = phMap[lang];
+    if (phTranslations) {
+      originalPlaceholders.forEach(function(origPh, el) {
+        if (!el) return;
+        var key = origPh.trim();
+        if (phTranslations[key]) {
+          el.placeholder = phTranslations[key];
+        }
+      });
+    }
+  }
+  
+  try { localStorage.setItem('wiseman_lang', lang); } catch(e) {}
+}
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', function() {
+  storeTexts();
+  // Restore saved language
+  try {
+    var saved = localStorage.getItem('wiseman_lang');
+    if (saved && saved !== 'en') {
+      setLang(saved, null);
+    }
+  } catch(e) {}
+});
+
+
+// ====== PHOTO GALLERY LIGHTBOX ======
+function openLightbox(el) {
+  var img = el.querySelector('img');
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightbox-img');
+  lbImg.src = img.src;
+  lb.style.display = 'flex';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').style.display = 'none';
+}
+
+// ====== TRAINING BOOKING FORM ======
+document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  var msg = document.getElementById('bk-msg');
+  var name = document.getElementById('bk-name').value;
+  var email = document.getElementById('bk-email').value;
+  var phone = document.getElementById('bk-phone').value;
+  var program = document.getElementById('bk-program').value;
+  var message = document.getElementById('bk-message').value;
+  
+  // Compose mailto
+  var subject = 'Training Booking Request: ' + (program || 'General');
+  var body = 'Name: ' + name + '\nEmail: ' + email + '\nPhone: ' + (phone || 'N/A') + '\nProgram: ' + (program || 'Not specified') + '\n\nMessage:\n' + message;
+  window.location.href = 'mailto:info@rrfuganda.org?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  
+  msg.className = 'booking-msg success';
+  msg.textContent = '✓ Your booking request has been prepared. Please send the email that just opened.';
+});
+
+// ====== CONTACT FORM ======
+document.getElementById('contactForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  var msg = document.getElementById('ct-msg');
+  var name = document.getElementById('ct-name').value;
+  var email = document.getElementById('ct-email').value;
+  var subject = document.getElementById('ct-subject').value;
+  var message = document.getElementById('ct-message').value;
+  
+  var mailSubject = 'Wiseman Lab Contact: ' + subject;
+  var body = 'Name: ' + name + '\nEmail: ' + email + '\n\nMessage:\n' + message;
+  window.location.href = 'mailto:info@rrfuganda.org?subject=' + encodeURIComponent(mailSubject) + '&body=' + encodeURIComponent(body);
+  
+  msg.className = 'contact-msg success';
+  msg.textContent = '✓ Your message has been prepared. Please send the email that just opened.';
+});
+</script>
+
+</body>
+</html>
